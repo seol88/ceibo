@@ -12,13 +12,14 @@
     "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.1.18",
+    "@tailwindcss/vite": "^4.3.0",
     "@tanstack/router-plugin": "^1.133.21",
     "@tanstack/solid-router": "latest",
     "@tanstack/solid-router-devtools": "latest",
     "@tanstack/solid-router-ssr-query": "latest",
     "@tanstack/solid-start": "latest",
     "better-auth": "^1.5.3",
+    "daisyui": "^5.5.20",
     "drizzle-orm": "^0.45.2",
     "nitro": "npm:nitro-nightly@latest",
     "pg": "^8.21.0",
