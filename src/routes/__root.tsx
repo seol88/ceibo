@@ -15,7 +15,7 @@ export const Route = createRootRouteWithContext()({
 
 function RootComponent() {
   return (
-    <html>
+    <html data-theme="light">
       <head>
         <HydrationScript />
         <HeadContent />

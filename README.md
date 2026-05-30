@@ -53,6 +53,17 @@ For host-specific presets (Vercel, Netlify, Cloudflare, AWS Lambda, etc.) and tu
 
 2. Visit the [Better Auth documentation](https://www.better-auth.com) to unlock the full potential of authentication in your app.
 
+3. Create the initial admin user (requires the `admin()` plugin in `src/lib/auth.ts` and a migrated database):
+
+   ```bash
+   bun run auth:create-admin -- \
+     --email admin@ceibo.com \
+     --password "your-secure-password" \
+     --name "admin"
+   ```
+
+   If users already exist, pass `--force` or `-y` to skip the confirmation check.
+
 ### Adding a Database (Optional)
 
 Better Auth can work in stateless mode, but to persist user data, add a database:
