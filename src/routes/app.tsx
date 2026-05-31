@@ -1,9 +1,10 @@
 import { createFileRoute, Link, Outlet, redirect } from "@tanstack/solid-router";
-import { QueryClient, QueryClientProvider } from "@tanstack/solid-query";
+import { QueryClientProvider } from "@tanstack/solid-query";
 import { For } from "solid-js";
 
 import { authClient } from "../lib/auth-client";
 import { getSession } from "../lib/auth.functions";
+import { queryClient } from "../lib/query-client";
 
 const SESSION_STALE_TIME_MS = 1000 * 60 * 60 * 5;
 
@@ -27,9 +28,11 @@ export const Route = createFileRoute("/app")({
 const DRAWER_ID = "app-drawer";
 
 const navItems = [
-  { to: "/app", label: "Inicio", exact: true },
-  { to: "/app/personas", label: "Personas" },
-  { to: "/app/personas/nuevo", label: "Alta de persona" },
+  { to: "/app", label: "Inicio", exact: true, adminOnly: false },
+  { to: "/app/personas", label: "Personas", adminOnly: false },
+  { to: "/app/personas/nuevo", label: "Alta de persona", adminOnly: false },
+  { to: "/app/usuarios", label: "Usuarios", adminOnly: true },
+  { to: "/app/usuarios/nuevo", label: "Alta de usuario", adminOnly: true },
 ];
 
 function closeDrawer() {
@@ -39,13 +42,6 @@ function closeDrawer() {
 
 function AppLayout() {
   const context = Route.useRouteContext();
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: {
-        staleTime: SESSION_STALE_TIME_MS,
-      },
-    },
-  });
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -107,7 +103,9 @@ function AppLayout() {
             <li class="mb-2 lg:hidden">
               <span class="text-lg font-bold">Menú</span>
             </li>
-            <For each={navItems}>
+            <For
+              each={navItems.filter((item) => !item.adminOnly || context().user.role === "admin")}
+            >
               {(item) => (
                 <li>
                   <Link

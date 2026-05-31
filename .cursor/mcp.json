@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "Better Auth": {
+      "url": "https://mcp.better-auth.com/mcp",
+      "headers": {}
+    }
+  }
+}

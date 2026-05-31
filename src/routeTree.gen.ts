@@ -8,191 +8,260 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from "./routes/__root";
-import { Route as LoginRouteImport } from "./routes/login";
-import { Route as AppRouteImport } from "./routes/app";
-import { Route as IndexRouteImport } from "./routes/index";
-import { Route as AppIndexRouteImport } from "./routes/app/index";
-import { Route as AppPersonasIndexRouteImport } from "./routes/app/personas/index";
-import { Route as AppPersonasNuevoRouteImport } from "./routes/app/personas/nuevo";
-import { Route as ApiAuthSplatRouteImport } from "./routes/api/auth/$";
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppIndexRouteImport } from './routes/app/index'
+import { Route as AppUsuariosIndexRouteImport } from './routes/app/usuarios/index'
+import { Route as AppPersonasIndexRouteImport } from './routes/app/personas/index'
+import { Route as AppUsuariosNuevoRouteImport } from './routes/app/usuarios/nuevo'
+import { Route as AppUsuariosUserIdRouteImport } from './routes/app/usuarios/$userId'
+import { Route as AppPersonasNuevoRouteImport } from './routes/app/personas/nuevo'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const LoginRoute = LoginRouteImport.update({
-  id: "/login",
-  path: "/login",
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const AppRoute = AppRouteImport.update({
-  id: "/app",
-  path: "/app",
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const IndexRoute = IndexRouteImport.update({
-  id: "/",
-  path: "/",
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 const AppIndexRoute = AppIndexRouteImport.update({
-  id: "/",
-  path: "/",
+  id: '/',
+  path: '/',
   getParentRoute: () => AppRoute,
-} as any);
+} as any)
+const AppUsuariosIndexRoute = AppUsuariosIndexRouteImport.update({
+  id: '/usuarios/',
+  path: '/usuarios/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPersonasIndexRoute = AppPersonasIndexRouteImport.update({
-  id: "/personas/",
-  path: "/personas/",
+  id: '/personas/',
+  path: '/personas/',
   getParentRoute: () => AppRoute,
-} as any);
+} as any)
+const AppUsuariosNuevoRoute = AppUsuariosNuevoRouteImport.update({
+  id: '/usuarios/nuevo',
+  path: '/usuarios/nuevo',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppUsuariosUserIdRoute = AppUsuariosUserIdRouteImport.update({
+  id: '/usuarios/$userId',
+  path: '/usuarios/$userId',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPersonasNuevoRoute = AppPersonasNuevoRouteImport.update({
-  id: "/personas/nuevo",
-  path: "/personas/nuevo",
+  id: '/personas/nuevo',
+  path: '/personas/nuevo',
   getParentRoute: () => AppRoute,
-} as any);
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: "/api/auth/$",
-  path: "/api/auth/$",
+  id: '/api/auth/$',
+  path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
 
 export interface FileRoutesByFullPath {
-  "/": typeof IndexRoute;
-  "/app": typeof AppRouteWithChildren;
-  "/login": typeof LoginRoute;
-  "/app/": typeof AppIndexRoute;
-  "/api/auth/$": typeof ApiAuthSplatRoute;
-  "/app/personas/nuevo": typeof AppPersonasNuevoRoute;
-  "/app/personas/": typeof AppPersonasIndexRoute;
+  '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/app/': typeof AppIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/app/personas/nuevo': typeof AppPersonasNuevoRoute
+  '/app/usuarios/$userId': typeof AppUsuariosUserIdRoute
+  '/app/usuarios/nuevo': typeof AppUsuariosNuevoRoute
+  '/app/personas/': typeof AppPersonasIndexRoute
+  '/app/usuarios/': typeof AppUsuariosIndexRoute
 }
 export interface FileRoutesByTo {
-  "/": typeof IndexRoute;
-  "/login": typeof LoginRoute;
-  "/app": typeof AppIndexRoute;
-  "/api/auth/$": typeof ApiAuthSplatRoute;
-  "/app/personas/nuevo": typeof AppPersonasNuevoRoute;
-  "/app/personas": typeof AppPersonasIndexRoute;
+  '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/app': typeof AppIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/app/personas/nuevo': typeof AppPersonasNuevoRoute
+  '/app/usuarios/$userId': typeof AppUsuariosUserIdRoute
+  '/app/usuarios/nuevo': typeof AppUsuariosNuevoRoute
+  '/app/personas': typeof AppPersonasIndexRoute
+  '/app/usuarios': typeof AppUsuariosIndexRoute
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport;
-  "/": typeof IndexRoute;
-  "/app": typeof AppRouteWithChildren;
-  "/login": typeof LoginRoute;
-  "/app/": typeof AppIndexRoute;
-  "/api/auth/$": typeof ApiAuthSplatRoute;
-  "/app/personas/nuevo": typeof AppPersonasNuevoRoute;
-  "/app/personas/": typeof AppPersonasIndexRoute;
+  __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/app/': typeof AppIndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/app/personas/nuevo': typeof AppPersonasNuevoRoute
+  '/app/usuarios/$userId': typeof AppUsuariosUserIdRoute
+  '/app/usuarios/nuevo': typeof AppUsuariosNuevoRoute
+  '/app/personas/': typeof AppPersonasIndexRoute
+  '/app/usuarios/': typeof AppUsuariosIndexRoute
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath;
+  fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | "/"
-    | "/app"
-    | "/login"
-    | "/app/"
-    | "/api/auth/$"
-    | "/app/personas/nuevo"
-    | "/app/personas/";
-  fileRoutesByTo: FileRoutesByTo;
-  to: "/" | "/login" | "/app" | "/api/auth/$" | "/app/personas/nuevo" | "/app/personas";
+    | '/'
+    | '/app'
+    | '/login'
+    | '/app/'
+    | '/api/auth/$'
+    | '/app/personas/nuevo'
+    | '/app/usuarios/$userId'
+    | '/app/usuarios/nuevo'
+    | '/app/personas/'
+    | '/app/usuarios/'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/login'
+    | '/app'
+    | '/api/auth/$'
+    | '/app/personas/nuevo'
+    | '/app/usuarios/$userId'
+    | '/app/usuarios/nuevo'
+    | '/app/personas'
+    | '/app/usuarios'
   id:
-    | "__root__"
-    | "/"
-    | "/app"
-    | "/login"
-    | "/app/"
-    | "/api/auth/$"
-    | "/app/personas/nuevo"
-    | "/app/personas/";
-  fileRoutesById: FileRoutesById;
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/login'
+    | '/app/'
+    | '/api/auth/$'
+    | '/app/personas/nuevo'
+    | '/app/usuarios/$userId'
+    | '/app/usuarios/nuevo'
+    | '/app/personas/'
+    | '/app/usuarios/'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute;
-  AppRoute: typeof AppRouteWithChildren;
-  LoginRoute: typeof LoginRoute;
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute;
+  IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
-declare module "@tanstack/solid-router" {
+declare module '@tanstack/solid-router' {
   interface FileRoutesByPath {
-    "/login": {
-      id: "/login";
-      path: "/login";
-      fullPath: "/login";
-      preLoaderRoute: typeof LoginRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/app": {
-      id: "/app";
-      path: "/app";
-      fullPath: "/app";
-      preLoaderRoute: typeof AppRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/": {
-      id: "/";
-      path: "/";
-      fullPath: "/";
-      preLoaderRoute: typeof IndexRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    "/app/": {
-      id: "/app/";
-      path: "/";
-      fullPath: "/app/";
-      preLoaderRoute: typeof AppIndexRouteImport;
-      parentRoute: typeof AppRoute;
-    };
-    "/app/personas/": {
-      id: "/app/personas/";
-      path: "/personas";
-      fullPath: "/app/personas/";
-      preLoaderRoute: typeof AppPersonasIndexRouteImport;
-      parentRoute: typeof AppRoute;
-    };
-    "/app/personas/nuevo": {
-      id: "/app/personas/nuevo";
-      path: "/personas/nuevo";
-      fullPath: "/app/personas/nuevo";
-      preLoaderRoute: typeof AppPersonasNuevoRouteImport;
-      parentRoute: typeof AppRoute;
-    };
-    "/api/auth/$": {
-      id: "/api/auth/$";
-      path: "/api/auth/$";
-      fullPath: "/api/auth/$";
-      preLoaderRoute: typeof ApiAuthSplatRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/usuarios/': {
+      id: '/app/usuarios/'
+      path: '/usuarios'
+      fullPath: '/app/usuarios/'
+      preLoaderRoute: typeof AppUsuariosIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/personas/': {
+      id: '/app/personas/'
+      path: '/personas'
+      fullPath: '/app/personas/'
+      preLoaderRoute: typeof AppPersonasIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/usuarios/nuevo': {
+      id: '/app/usuarios/nuevo'
+      path: '/usuarios/nuevo'
+      fullPath: '/app/usuarios/nuevo'
+      preLoaderRoute: typeof AppUsuariosNuevoRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/usuarios/$userId': {
+      id: '/app/usuarios/$userId'
+      path: '/usuarios/$userId'
+      fullPath: '/app/usuarios/$userId'
+      preLoaderRoute: typeof AppUsuariosUserIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/personas/nuevo': {
+      id: '/app/personas/nuevo'
+      path: '/personas/nuevo'
+      fullPath: '/app/personas/nuevo'
+      preLoaderRoute: typeof AppPersonasNuevoRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AppRouteChildren {
-  AppIndexRoute: typeof AppIndexRoute;
-  AppPersonasNuevoRoute: typeof AppPersonasNuevoRoute;
-  AppPersonasIndexRoute: typeof AppPersonasIndexRoute;
+  AppIndexRoute: typeof AppIndexRoute
+  AppPersonasNuevoRoute: typeof AppPersonasNuevoRoute
+  AppUsuariosUserIdRoute: typeof AppUsuariosUserIdRoute
+  AppUsuariosNuevoRoute: typeof AppUsuariosNuevoRoute
+  AppPersonasIndexRoute: typeof AppPersonasIndexRoute
+  AppUsuariosIndexRoute: typeof AppUsuariosIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppPersonasNuevoRoute: AppPersonasNuevoRoute,
+  AppUsuariosUserIdRoute: AppUsuariosUserIdRoute,
+  AppUsuariosNuevoRoute: AppUsuariosNuevoRoute,
   AppPersonasIndexRoute: AppPersonasIndexRoute,
-};
+  AppUsuariosIndexRoute: AppUsuariosIndexRoute,
+}
 
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren);
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
   LoginRoute: LoginRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
-};
+}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>();
+  ._addFileTypes<FileRouteTypes>()
 
-import type { getRouter } from "./router.tsx";
-import type { createStart } from "@tanstack/solid-start";
-declare module "@tanstack/solid-start" {
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/solid-start'
+declare module '@tanstack/solid-start' {
   interface Register {
-    ssr: true;
-    router: Awaited<ReturnType<typeof getRouter>>;
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
   }
 }
