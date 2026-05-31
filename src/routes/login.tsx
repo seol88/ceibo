@@ -1,6 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/solid-router";
 import { createSignal, Show } from "solid-js";
 
+import Button from "../components/ui/Button";
 import { authClient } from "../lib/auth-client";
 import { getSession } from "../lib/auth.functions";
 
@@ -97,14 +98,14 @@ function LoginPage() {
                 <span class="label-text">Recordarme</span>
               </label>
 
-              <button
+              <Button
                 type="submit"
-                class="btn btn-primary w-full"
-                classList={{ loading: isSubmitting() }}
+                class="w-full"
+                loading={isSubmitting()}
                 disabled={isSubmitting()}
               >
                 Iniciar sesión
-              </button>
+              </Button>
             </form>
           </div>
         </div>

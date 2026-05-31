@@ -41,14 +41,8 @@ if (!process.env.POSTGRES_URL) {
 }
 
 const { db } = await import("../src/db/index.ts");
-const {
-  condicionesIva,
-  localidades,
-  paises,
-  provincias,
-  tiposContacto,
-  tiposDocumento,
-} = await import("../src/db/schema.ts");
+const { condicionesIva, localidades, paises, provincias, tiposContacto, tiposDocumento } =
+  await import("../src/db/schema.ts");
 
 async function ensurePais() {
   await db
@@ -86,9 +80,7 @@ async function ensureProvincia(paisId: number) {
   const [row] = await db
     .select({ id: provincias.idProvincia })
     .from(provincias)
-    .where(
-      and(eq(provincias.nombre, ENTRE_RIOS.nombre), eq(provincias.paisId, paisId)),
-    )
+    .where(and(eq(provincias.nombre, ENTRE_RIOS.nombre), eq(provincias.paisId, paisId)))
     .limit(1);
 
   if (!row) {
