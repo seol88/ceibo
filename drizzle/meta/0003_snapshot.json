@@ -1,0 +1,2637 @@
+{
+  "id": "db051045-c438-4304-8af8-e1ab907c3dc2",
+  "prevId": "07093c9b-2510-49fa-890f-0ac500a7b8b7",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.account": {
+      "name": "account",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "provider_id": {
+          "name": "provider_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "access_token": {
+          "name": "access_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "refresh_token": {
+          "name": "refresh_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "id_token": {
+          "name": "id_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "access_token_expires_at": {
+          "name": "access_token_expires_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "refresh_token_expires_at": {
+          "name": "refresh_token_expires_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scope": {
+          "name": "scope",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "password": {
+          "name": "password",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "account_userId_idx": {
+          "name": "account_userId_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "account_user_id_user_id_fk": {
+          "name": "account_user_id_user_id_fk",
+          "tableFrom": "account",
+          "tableTo": "user",
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.session": {
+      "name": "session",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "token": {
+          "name": "token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ip_address": {
+          "name": "ip_address",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_agent": {
+          "name": "user_agent",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "impersonated_by": {
+          "name": "impersonated_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "session_userId_idx": {
+          "name": "session_userId_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "session_user_id_user_id_fk": {
+          "name": "session_user_id_user_id_fk",
+          "tableFrom": "session",
+          "tableTo": "user",
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "session_token_unique": {
+          "name": "session_token_unique",
+          "nullsNotDistinct": false,
+          "columns": ["token"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.user": {
+      "name": "user",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email_verified": {
+          "name": "email_verified",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "image": {
+          "name": "image",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "role": {
+          "name": "role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "banned": {
+          "name": "banned",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "ban_reason": {
+          "name": "ban_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ban_expires": {
+          "name": "ban_expires",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "user_email_unique": {
+          "name": "user_email_unique",
+          "nullsNotDistinct": false,
+          "columns": ["email"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.verification": {
+      "name": "verification",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "identifier": {
+          "name": "identifier",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "verification_identifier_idx": {
+          "name": "verification_identifier_idx",
+          "columns": [
+            {
+              "expression": "identifier",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.barrios": {
+      "name": "barrios",
+      "schema": "",
+      "columns": {
+        "id_barrio": {
+          "name": "id_barrio",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "localidad_id": {
+          "name": "localidad_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "baja": {
+          "name": "baja",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "barrios_localidad_id_localidades_id_localidad_fk": {
+          "name": "barrios_localidad_id_localidades_id_localidad_fk",
+          "tableFrom": "barrios",
+          "tableTo": "localidades",
+          "columnsFrom": ["localidad_id"],
+          "columnsTo": ["id_localidad"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_barrio_localidad": {
+          "name": "uq_barrio_localidad",
+          "nullsNotDistinct": false,
+          "columns": ["nombre", "localidad_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.calles": {
+      "name": "calles",
+      "schema": "",
+      "columns": {
+        "id_calle": {
+          "name": "id_calle",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nombre_oficial": {
+          "name": "nombre_oficial",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nombre_largo": {
+          "name": "nombre_largo",
+          "type": "varchar(250)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "localidad_id": {
+          "name": "localidad_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "baja": {
+          "name": "baja",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "calles_localidad_id_localidades_id_localidad_fk": {
+          "name": "calles_localidad_id_localidades_id_localidad_fk",
+          "tableFrom": "calles",
+          "tableTo": "localidades",
+          "columnsFrom": ["localidad_id"],
+          "columnsTo": ["id_localidad"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_calle_localidad": {
+          "name": "uq_calle_localidad",
+          "nullsNotDistinct": false,
+          "columns": ["nombre_oficial", "localidad_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.condiciones_iva": {
+      "name": "condiciones_iva",
+      "schema": "",
+      "columns": {
+        "id_condicion_iva": {
+          "name": "id_condicion_iva",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "descripcion": {
+          "name": "descripcion",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "codigo_afip": {
+          "name": "codigo_afip",
+          "type": "varchar(2)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "condiciones_iva_descripcion_unique": {
+          "name": "condiciones_iva_descripcion_unique",
+          "nullsNotDistinct": false,
+          "columns": ["descripcion"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.domicilios": {
+      "name": "domicilios",
+      "schema": "",
+      "columns": {
+        "id_domicilio": {
+          "name": "id_domicilio",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "calle_id": {
+          "name": "calle_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "calle_nombre_alternativo": {
+          "name": "calle_nombre_alternativo",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "altura": {
+          "name": "altura",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "piso": {
+          "name": "piso",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "depto": {
+          "name": "depto",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bloque": {
+          "name": "bloque",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "manzana": {
+          "name": "manzana",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lote": {
+          "name": "lote",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "localidad_id": {
+          "name": "localidad_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "barrio_id": {
+          "name": "barrio_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "codigo_postal": {
+          "name": "codigo_postal",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "latitud": {
+          "name": "latitud",
+          "type": "numeric(10, 8)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "longitud": {
+          "name": "longitud",
+          "type": "numeric(11, 8)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_domicilios_postal": {
+          "name": "idx_domicilios_postal",
+          "columns": [
+            {
+              "expression": "codigo_postal",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_domicilios_calle": {
+          "name": "idx_domicilios_calle",
+          "columns": [
+            {
+              "expression": "calle_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "domicilios_calle_id_calles_id_calle_fk": {
+          "name": "domicilios_calle_id_calles_id_calle_fk",
+          "tableFrom": "domicilios",
+          "tableTo": "calles",
+          "columnsFrom": ["calle_id"],
+          "columnsTo": ["id_calle"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "domicilios_localidad_id_localidades_id_localidad_fk": {
+          "name": "domicilios_localidad_id_localidades_id_localidad_fk",
+          "tableFrom": "domicilios",
+          "tableTo": "localidades",
+          "columnsFrom": ["localidad_id"],
+          "columnsTo": ["id_localidad"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "domicilios_barrio_id_barrios_id_barrio_fk": {
+          "name": "domicilios_barrio_id_barrios_id_barrio_fk",
+          "tableFrom": "domicilios",
+          "tableTo": "barrios",
+          "columnsFrom": ["barrio_id"],
+          "columnsTo": ["id_barrio"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "chk_calle_definida": {
+          "name": "chk_calle_definida",
+          "value": "(\"domicilios\".\"calle_id\" IS NOT NULL) OR (\"domicilios\".\"calle_nombre_alternativo\" IS NOT NULL)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.localidades": {
+      "name": "localidades",
+      "schema": "",
+      "columns": {
+        "id_localidad": {
+          "name": "id_localidad",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "provincia_id": {
+          "name": "provincia_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "codigo_postal_predeterminado": {
+          "name": "codigo_postal_predeterminado",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "localidades_provincia_id_provincias_id_provincia_fk": {
+          "name": "localidades_provincia_id_provincias_id_provincia_fk",
+          "tableFrom": "localidades",
+          "tableTo": "provincias",
+          "columnsFrom": ["provincia_id"],
+          "columnsTo": ["id_provincia"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_localidad_provincia": {
+          "name": "uq_localidad_provincia",
+          "nullsNotDistinct": false,
+          "columns": ["nombre", "provincia_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.paises": {
+      "name": "paises",
+      "schema": "",
+      "columns": {
+        "id_pais": {
+          "name": "id_pais",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "codigo_iso": {
+          "name": "codigo_iso",
+          "type": "char(2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "codigo_afip": {
+          "name": "codigo_afip",
+          "type": "varchar(3)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "paises_nombre_unique": {
+          "name": "paises_nombre_unique",
+          "nullsNotDistinct": false,
+          "columns": ["nombre"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.personas": {
+      "name": "personas",
+      "schema": "",
+      "columns": {
+        "id_persona": {
+          "name": "id_persona",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tipo_persona": {
+          "name": "tipo_persona",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cuit_cuil": {
+          "name": "cuit_cuil",
+          "type": "varchar(11)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "condicion_iva_id": {
+          "name": "condicion_iva_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo_documento_id": {
+          "name": "tipo_documento_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "numero_documento": {
+          "name": "numero_documento",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "apellido": {
+          "name": "apellido",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "razon_social": {
+          "name": "razon_social",
+          "type": "varchar(250)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nombre_fantasia": {
+          "name": "nombre_fantasia",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "sexo": {
+          "name": "sexo",
+          "type": "char(1)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fecha_nacimiento_constitucion": {
+          "name": "fecha_nacimiento_constitucion",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jubilado": {
+          "name": "jubilado",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "baja": {
+          "name": "baja",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "fecha_baja": {
+          "name": "fecha_baja",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motivo_baja": {
+          "name": "motivo_baja",
+          "type": "varchar(250)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_personas_documento": {
+          "name": "idx_personas_documento",
+          "columns": [
+            {
+              "expression": "numero_documento",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_personas_cuit": {
+          "name": "idx_personas_cuit",
+          "columns": [
+            {
+              "expression": "cuit_cuil",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_personas_busqueda_nombre": {
+          "name": "idx_personas_busqueda_nombre",
+          "columns": [
+            {
+              "expression": "apellido",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "nombre",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_personas_razon_social": {
+          "name": "idx_personas_razon_social",
+          "columns": [
+            {
+              "expression": "razon_social",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "personas_condicion_iva_id_condiciones_iva_id_condicion_iva_fk": {
+          "name": "personas_condicion_iva_id_condiciones_iva_id_condicion_iva_fk",
+          "tableFrom": "personas",
+          "tableTo": "condiciones_iva",
+          "columnsFrom": ["condicion_iva_id"],
+          "columnsTo": ["id_condicion_iva"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "personas_tipo_documento_id_tipos_documento_id_tipo_documento_fk": {
+          "name": "personas_tipo_documento_id_tipos_documento_id_tipo_documento_fk",
+          "tableFrom": "personas",
+          "tableTo": "tipos_documento",
+          "columnsFrom": ["tipo_documento_id"],
+          "columnsTo": ["id_tipo_documento"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "personas_cuit_cuil_unique": {
+          "name": "personas_cuit_cuil_unique",
+          "nullsNotDistinct": false,
+          "columns": ["cuit_cuil"]
+        },
+        "uq_documento_tipo": {
+          "name": "uq_documento_tipo",
+          "nullsNotDistinct": false,
+          "columns": ["tipo_documento_id", "numero_documento"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "chk_tipo_persona": {
+          "name": "chk_tipo_persona",
+          "value": "\"personas\".\"tipo_persona\" IN ('F', 'J')"
+        },
+        "chk_sexo": {
+          "name": "chk_sexo",
+          "value": "\"personas\".\"sexo\" IN ('M', 'F', 'X', 'I')"
+        },
+        "chk_campos_persona_fisica": {
+          "name": "chk_campos_persona_fisica",
+          "value": "(\"personas\".\"tipo_persona\" = 'F' AND \"personas\".\"apellido\" IS NOT NULL AND \"personas\".\"nombre\" IS NOT NULL) OR (\"personas\".\"tipo_persona\" = 'J' AND \"personas\".\"razon_social\" IS NOT NULL)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.personas_contactos": {
+      "name": "personas_contactos",
+      "schema": "",
+      "columns": {
+        "id_persona_contacto": {
+          "name": "id_persona_contacto",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "persona_id": {
+          "name": "persona_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo_contacto_id": {
+          "name": "tipo_contacto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "valor": {
+          "name": "valor",
+          "type": "varchar(250)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "es_principal": {
+          "name": "es_principal",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "recibe_notificaciones": {
+          "name": "recibe_notificaciones",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "verificado": {
+          "name": "verificado",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "observaciones": {
+          "name": "observaciones",
+          "type": "varchar(250)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_personas_contactos_persona": {
+          "name": "idx_personas_contactos_persona",
+          "columns": [
+            {
+              "expression": "persona_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "personas_contactos_persona_id_personas_id_persona_fk": {
+          "name": "personas_contactos_persona_id_personas_id_persona_fk",
+          "tableFrom": "personas_contactos",
+          "tableTo": "personas",
+          "columnsFrom": ["persona_id"],
+          "columnsTo": ["id_persona"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "personas_contactos_tipo_contacto_id_tipos_contacto_id_tipo_contacto_fk": {
+          "name": "personas_contactos_tipo_contacto_id_tipos_contacto_id_tipo_contacto_fk",
+          "tableFrom": "personas_contactos",
+          "tableTo": "tipos_contacto",
+          "columnsFrom": ["tipo_contacto_id"],
+          "columnsTo": ["id_tipo_contacto"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.personas_domicilios": {
+      "name": "personas_domicilios",
+      "schema": "",
+      "columns": {
+        "persona_id": {
+          "name": "persona_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "domicilio_id": {
+          "name": "domicilio_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo_domicilio": {
+          "name": "tipo_domicilio",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "principal": {
+          "name": "principal",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "observaciones": {
+          "name": "observaciones",
+          "type": "varchar(250)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "personas_domicilios_persona_id_personas_id_persona_fk": {
+          "name": "personas_domicilios_persona_id_personas_id_persona_fk",
+          "tableFrom": "personas_domicilios",
+          "tableTo": "personas",
+          "columnsFrom": ["persona_id"],
+          "columnsTo": ["id_persona"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "personas_domicilios_domicilio_id_domicilios_id_domicilio_fk": {
+          "name": "personas_domicilios_domicilio_id_domicilios_id_domicilio_fk",
+          "tableFrom": "personas_domicilios",
+          "tableTo": "domicilios",
+          "columnsFrom": ["domicilio_id"],
+          "columnsTo": ["id_domicilio"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "personas_domicilios_persona_id_domicilio_id_tipo_domicilio_pk": {
+          "name": "personas_domicilios_persona_id_domicilio_id_tipo_domicilio_pk",
+          "columns": ["persona_id", "domicilio_id", "tipo_domicilio"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "chk_tipo_domicilio": {
+          "name": "chk_tipo_domicilio",
+          "value": "\"personas_domicilios\".\"tipo_domicilio\" IN ('REAL', 'FISCAL', 'POSTAL', 'LEGAL', 'COMERCIAL')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.provincias": {
+      "name": "provincias",
+      "schema": "",
+      "columns": {
+        "id_provincia": {
+          "name": "id_provincia",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pais_id": {
+          "name": "pais_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "codigo_afip": {
+          "name": "codigo_afip",
+          "type": "varchar(2)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "provincias_pais_id_paises_id_pais_fk": {
+          "name": "provincias_pais_id_paises_id_pais_fk",
+          "tableFrom": "provincias",
+          "tableTo": "paises",
+          "columnsFrom": ["pais_id"],
+          "columnsTo": ["id_pais"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_provincia_pais": {
+          "name": "uq_provincia_pais",
+          "nullsNotDistinct": false,
+          "columns": ["nombre", "pais_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tipos_contacto": {
+      "name": "tipos_contacto",
+      "schema": "",
+      "columns": {
+        "id_tipo_contacto": {
+          "name": "id_tipo_contacto",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "baja": {
+          "name": "baja",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tipos_contacto_nombre_unique": {
+          "name": "tipos_contacto_nombre_unique",
+          "nullsNotDistinct": false,
+          "columns": ["nombre"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tipos_documento": {
+      "name": "tipos_documento",
+      "schema": "",
+      "columns": {
+        "id_tipo_documento": {
+          "name": "id_tipo_documento",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "descripcion": {
+          "name": "descripcion",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "baja": {
+          "name": "baja",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tipos_documento_descripcion_unique": {
+          "name": "tipos_documento_descripcion_unique",
+          "nullsNotDistinct": false,
+          "columns": ["descripcion"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.ajustes": {
+      "name": "ajustes",
+      "schema": "",
+      "columns": {
+        "id_ajuste": {
+          "name": "id_ajuste",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "usuario_solicita_id": {
+          "name": "usuario_solicita_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "usuario_autoriza_id": {
+          "name": "usuario_autoriza_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_ajuste": {
+          "name": "fecha_ajuste",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "motivo": {
+          "name": "motivo",
+          "type": "varchar(250)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo_ajuste": {
+          "name": "tipo_ajuste",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "ajustes_usuario_solicita_id_user_id_fk": {
+          "name": "ajustes_usuario_solicita_id_user_id_fk",
+          "tableFrom": "ajustes",
+          "tableTo": "user",
+          "columnsFrom": ["usuario_solicita_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "ajustes_usuario_autoriza_id_user_id_fk": {
+          "name": "ajustes_usuario_autoriza_id_user_id_fk",
+          "tableFrom": "ajustes",
+          "tableTo": "user",
+          "columnsFrom": ["usuario_autoriza_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "chk_tipo_ajuste": {
+          "name": "chk_tipo_ajuste",
+          "value": "\"ajustes\".\"tipo_ajuste\" IN ('DEBITO', 'CREDITO')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.cajas_sesiones": {
+      "name": "cajas_sesiones",
+      "schema": "",
+      "columns": {
+        "id_caja_sesion": {
+          "name": "id_caja_sesion",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "caja_terminal_id": {
+          "name": "caja_terminal_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "usuario_id": {
+          "name": "usuario_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_apertura": {
+          "name": "fecha_apertura",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fecha_cierre": {
+          "name": "fecha_cierre",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estado": {
+          "name": "estado",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'ABIERTA'"
+        },
+        "monto_apertura": {
+          "name": "monto_apertura",
+          "type": "numeric(15, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "monto_cierre_declarado": {
+          "name": "monto_cierre_declarado",
+          "type": "numeric(15, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "monto_cierre_sistema": {
+          "name": "monto_cierre_sistema",
+          "type": "numeric(15, 2)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "cajas_sesiones_caja_terminal_id_cajas_terminales_id_caja_terminal_fk": {
+          "name": "cajas_sesiones_caja_terminal_id_cajas_terminales_id_caja_terminal_fk",
+          "tableFrom": "cajas_sesiones",
+          "tableTo": "cajas_terminales",
+          "columnsFrom": ["caja_terminal_id"],
+          "columnsTo": ["id_caja_terminal"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "cajas_sesiones_usuario_id_user_id_fk": {
+          "name": "cajas_sesiones_usuario_id_user_id_fk",
+          "tableFrom": "cajas_sesiones",
+          "tableTo": "user",
+          "columnsFrom": ["usuario_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "chk_estado_sesion": {
+          "name": "chk_estado_sesion",
+          "value": "\"cajas_sesiones\".\"estado\" IN ('ABIERTA', 'CERRADA', 'ARQUEADA', 'DIFERENCIA')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.cajas_terminales": {
+      "name": "cajas_terminales",
+      "schema": "",
+      "columns": {
+        "id_caja_terminal": {
+          "name": "id_caja_terminal",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "codigo": {
+          "name": "codigo",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "descripcion": {
+          "name": "descripcion",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "permite_efectivo": {
+          "name": "permite_efectivo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "activa": {
+          "name": "activa",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "cajas_terminales_codigo_unique": {
+          "name": "cajas_terminales_codigo_unique",
+          "nullsNotDistinct": false,
+          "columns": ["codigo"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.comprobante_detalles": {
+      "name": "comprobante_detalles",
+      "schema": "",
+      "columns": {
+        "id_comprobante_detalle": {
+          "name": "id_comprobante_detalle",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "comprobante_id": {
+          "name": "comprobante_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "concepto_id": {
+          "name": "concepto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "importe_nominal": {
+          "name": "importe_nominal",
+          "type": "numeric(15, 4)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "comprobante_detalles_comprobante_id_comprobantes_id_comprobante_fk": {
+          "name": "comprobante_detalles_comprobante_id_comprobantes_id_comprobante_fk",
+          "tableFrom": "comprobante_detalles",
+          "tableTo": "comprobantes",
+          "columnsFrom": ["comprobante_id"],
+          "columnsTo": ["id_comprobante"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "comprobante_detalles_concepto_id_conceptos_id_concepto_fk": {
+          "name": "comprobante_detalles_concepto_id_conceptos_id_concepto_fk",
+          "tableFrom": "comprobante_detalles",
+          "tableTo": "conceptos",
+          "columnsFrom": ["concepto_id"],
+          "columnsTo": ["id_concepto"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_comprobante_concepto": {
+          "name": "uq_comprobante_concepto",
+          "nullsNotDistinct": false,
+          "columns": ["comprobante_id", "concepto_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "chk_importe_detalle": {
+          "name": "chk_importe_detalle",
+          "value": "\"comprobante_detalles\".\"importe_nominal\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.comprobantes": {
+      "name": "comprobantes",
+      "schema": "",
+      "columns": {
+        "id_comprobante": {
+          "name": "id_comprobante",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "cuenta_tributaria_id": {
+          "name": "cuenta_tributaria_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "periodo_anio": {
+          "name": "periodo_anio",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "periodo_cuota": {
+          "name": "periodo_cuota",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_emision": {
+          "name": "fecha_emision",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fecha_vencimiento_1": {
+          "name": "fecha_vencimiento_1",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_vencimiento_2": {
+          "name": "fecha_vencimiento_2",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estado": {
+          "name": "estado",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'PENDIENTE'"
+        },
+        "codigo_barra": {
+          "name": "codigo_barra",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "qr_payload": {
+          "name": "qr_payload",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observaciones": {
+          "name": "observaciones",
+          "type": "varchar(250)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "actualizado_en": {
+          "name": "actualizado_en",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "plan_pago_id_origen": {
+          "name": "plan_pago_id_origen",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_comprobantes_cuenta": {
+          "name": "idx_comprobantes_cuenta",
+          "columns": [
+            {
+              "expression": "cuenta_tributaria_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_comprobantes_estado": {
+          "name": "idx_comprobantes_estado",
+          "columns": [
+            {
+              "expression": "estado",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_comprobante_periodo": {
+          "name": "idx_comprobante_periodo",
+          "columns": [
+            {
+              "expression": "periodo_anio",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "periodo_cuota",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "comprobantes_cuenta_tributaria_id_cuentas_tributarias_id_cuenta_tributaria_fk": {
+          "name": "comprobantes_cuenta_tributaria_id_cuentas_tributarias_id_cuenta_tributaria_fk",
+          "tableFrom": "comprobantes",
+          "tableTo": "cuentas_tributarias",
+          "columnsFrom": ["cuenta_tributaria_id"],
+          "columnsTo": ["id_cuenta_tributaria"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "comprobantes_plan_pago_id_origen_planes_pago_id_plan_pago_fk": {
+          "name": "comprobantes_plan_pago_id_origen_planes_pago_id_plan_pago_fk",
+          "tableFrom": "comprobantes",
+          "tableTo": "planes_pago",
+          "columnsFrom": ["plan_pago_id_origen"],
+          "columnsTo": ["id_plan_pago"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "chk_anio": {
+          "name": "chk_anio",
+          "value": "\"comprobantes\".\"periodo_anio\" BETWEEN 1900 AND 2100"
+        },
+        "chk_estado_comprobante": {
+          "name": "chk_estado_comprobante",
+          "value": "\"comprobantes\".\"estado\" IN ('PENDIENTE', 'PAGADO', 'CONVENIO', 'ANULADO')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.conceptos": {
+      "name": "conceptos",
+      "schema": "",
+      "columns": {
+        "id_concepto": {
+          "name": "id_concepto",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tributo_id": {
+          "name": "tributo_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "abreviatura": {
+          "name": "abreviatura",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tipo_concepto": {
+          "name": "tipo_concepto",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "obligatorio_emision": {
+          "name": "obligatorio_emision",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "codigo_link": {
+          "name": "codigo_link",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cuenta_contable": {
+          "name": "cuenta_contable",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "baja": {
+          "name": "baja",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "conceptos_tributo_id_tributos_id_tributo_fk": {
+          "name": "conceptos_tributo_id_tributos_id_tributo_fk",
+          "tableFrom": "conceptos",
+          "tableTo": "tributos",
+          "columnsFrom": ["tributo_id"],
+          "columnsTo": ["id_tributo"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "chk_tipo_concepto": {
+          "name": "chk_tipo_concepto",
+          "value": "\"conceptos\".\"tipo_concepto\" IN ('DEBITO', 'CREDITO')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.cuenta_corriente_movimientos": {
+      "name": "cuenta_corriente_movimientos",
+      "schema": "",
+      "columns": {
+        "id_movimiento": {
+          "name": "id_movimiento",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "comprobante_id": {
+          "name": "comprobante_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "concepto_id": {
+          "name": "concepto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tipo_movimiento": {
+          "name": "tipo_movimiento",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_movimiento": {
+          "name": "fecha_movimiento",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "importe": {
+          "name": "importe",
+          "type": "numeric(15, 4)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pago_id": {
+          "name": "pago_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ajuste_id": {
+          "name": "ajuste_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "plan_pago_id": {
+          "name": "plan_pago_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "usuario_operador_id": {
+          "name": "usuario_operador_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "idx_movimientos_comprobante": {
+          "name": "idx_movimientos_comprobante",
+          "columns": [
+            {
+              "expression": "comprobante_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_movimientos_fecha": {
+          "name": "idx_movimientos_fecha",
+          "columns": [
+            {
+              "expression": "fecha_movimiento",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "cuenta_corriente_movimientos_comprobante_id_comprobantes_id_comprobante_fk": {
+          "name": "cuenta_corriente_movimientos_comprobante_id_comprobantes_id_comprobante_fk",
+          "tableFrom": "cuenta_corriente_movimientos",
+          "tableTo": "comprobantes",
+          "columnsFrom": ["comprobante_id"],
+          "columnsTo": ["id_comprobante"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "cuenta_corriente_movimientos_concepto_id_conceptos_id_concepto_fk": {
+          "name": "cuenta_corriente_movimientos_concepto_id_conceptos_id_concepto_fk",
+          "tableFrom": "cuenta_corriente_movimientos",
+          "tableTo": "conceptos",
+          "columnsFrom": ["concepto_id"],
+          "columnsTo": ["id_concepto"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "cuenta_corriente_movimientos_pago_id_pagos_id_pago_fk": {
+          "name": "cuenta_corriente_movimientos_pago_id_pagos_id_pago_fk",
+          "tableFrom": "cuenta_corriente_movimientos",
+          "tableTo": "pagos",
+          "columnsFrom": ["pago_id"],
+          "columnsTo": ["id_pago"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "cuenta_corriente_movimientos_ajuste_id_ajustes_id_ajuste_fk": {
+          "name": "cuenta_corriente_movimientos_ajuste_id_ajustes_id_ajuste_fk",
+          "tableFrom": "cuenta_corriente_movimientos",
+          "tableTo": "ajustes",
+          "columnsFrom": ["ajuste_id"],
+          "columnsTo": ["id_ajuste"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "cuenta_corriente_movimientos_plan_pago_id_planes_pago_id_plan_pago_fk": {
+          "name": "cuenta_corriente_movimientos_plan_pago_id_planes_pago_id_plan_pago_fk",
+          "tableFrom": "cuenta_corriente_movimientos",
+          "tableTo": "planes_pago",
+          "columnsFrom": ["plan_pago_id"],
+          "columnsTo": ["id_plan_pago"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "cuenta_corriente_movimientos_usuario_operador_id_user_id_fk": {
+          "name": "cuenta_corriente_movimientos_usuario_operador_id_user_id_fk",
+          "tableFrom": "cuenta_corriente_movimientos",
+          "tableTo": "user",
+          "columnsFrom": ["usuario_operador_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "chk_tipo_movimiento": {
+          "name": "chk_tipo_movimiento",
+          "value": "\"cuenta_corriente_movimientos\".\"tipo_movimiento\" IN (\n        'EMISION',\n        'PAGO_PARCIAL',\n        'PAGO_TOTAL',\n        'RECARGO_MORA',\n        'AJUSTE_CREDITO',\n        'AJUSTE_DEBITO',\n        'DESCUENTO',\n        'TRANSFERENCIA_PLAN'\n      )"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.cuentas_tributarias": {
+      "name": "cuentas_tributarias",
+      "schema": "",
+      "columns": {
+        "id_cuenta_tributaria": {
+          "name": "id_cuenta_tributaria",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "persona_id": {
+          "name": "persona_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tributo_id": {
+          "name": "tributo_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "identificador_padron": {
+          "name": "identificador_padron",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado": {
+          "name": "estado",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'ACTIVO'"
+        },
+        "domicilio_postal_id": {
+          "name": "domicilio_postal_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fecha_alta": {
+          "name": "fecha_alta",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "fecha_baja": {
+          "name": "fecha_baja",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observaciones": {
+          "name": "observaciones",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "cuentas_tributarias_persona_id_personas_id_persona_fk": {
+          "name": "cuentas_tributarias_persona_id_personas_id_persona_fk",
+          "tableFrom": "cuentas_tributarias",
+          "tableTo": "personas",
+          "columnsFrom": ["persona_id"],
+          "columnsTo": ["id_persona"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "cuentas_tributarias_tributo_id_tributos_id_tributo_fk": {
+          "name": "cuentas_tributarias_tributo_id_tributos_id_tributo_fk",
+          "tableFrom": "cuentas_tributarias",
+          "tableTo": "tributos",
+          "columnsFrom": ["tributo_id"],
+          "columnsTo": ["id_tributo"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "cuentas_tributarias_domicilio_postal_id_domicilios_id_domicilio_fk": {
+          "name": "cuentas_tributarias_domicilio_postal_id_domicilios_id_domicilio_fk",
+          "tableFrom": "cuentas_tributarias",
+          "tableTo": "domicilios",
+          "columnsFrom": ["domicilio_postal_id"],
+          "columnsTo": ["id_domicilio"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_cuenta_tributaria": {
+          "name": "uq_cuenta_tributaria",
+          "nullsNotDistinct": false,
+          "columns": ["tributo_id", "identificador_padron"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "chk_estado_cuenta": {
+          "name": "chk_estado_cuenta",
+          "value": "\"cuentas_tributarias\".\"estado\" IN ('ACTIVO', 'INACTIVO', 'EXENTO', 'BAJA_TEMPORAL')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.medios_pago": {
+      "name": "medios_pago",
+      "schema": "",
+      "columns": {
+        "id_medio_pago": {
+          "name": "id_medio_pago",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "activo": {
+          "name": "activo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "requiere_banco": {
+          "name": "requiere_banco",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "medios_pago_nombre_unique": {
+          "name": "medios_pago_nombre_unique",
+          "nullsNotDistinct": false,
+          "columns": ["nombre"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.pago_detalles": {
+      "name": "pago_detalles",
+      "schema": "",
+      "columns": {
+        "id_pago_detalle": {
+          "name": "id_pago_detalle",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "pago_id": {
+          "name": "pago_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "medio_pago_id": {
+          "name": "medio_pago_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "importe": {
+          "name": "importe",
+          "type": "numeric(15, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "banco_emisor": {
+          "name": "banco_emisor",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "nro_transaccion_cheque": {
+          "name": "nro_transaccion_cheque",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fecha_vencimiento_cheque": {
+          "name": "fecha_vencimiento_cheque",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "pago_detalles_pago_id_pagos_id_pago_fk": {
+          "name": "pago_detalles_pago_id_pagos_id_pago_fk",
+          "tableFrom": "pago_detalles",
+          "tableTo": "pagos",
+          "columnsFrom": ["pago_id"],
+          "columnsTo": ["id_pago"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "pago_detalles_medio_pago_id_medios_pago_id_medio_pago_fk": {
+          "name": "pago_detalles_medio_pago_id_medios_pago_id_medio_pago_fk",
+          "tableFrom": "pago_detalles",
+          "tableTo": "medios_pago",
+          "columnsFrom": ["medio_pago_id"],
+          "columnsTo": ["id_medio_pago"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "chk_importe_det": {
+          "name": "chk_importe_det",
+          "value": "\"pago_detalles\".\"importe\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.pagos": {
+      "name": "pagos",
+      "schema": "",
+      "columns": {
+        "id_pago": {
+          "name": "id_pago",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "caja_sesion_id": {
+          "name": "caja_sesion_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_pago": {
+          "name": "fecha_pago",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "importe_total": {
+          "name": "importe_total",
+          "type": "numeric(15, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "codigo_barra_leido": {
+          "name": "codigo_barra_leido",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "estado": {
+          "name": "estado",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'EFECTUADO'"
+        },
+        "fecha_anulacion": {
+          "name": "fecha_anulacion",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "usuario_anulacion_id": {
+          "name": "usuario_anulacion_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motivo_anulacion": {
+          "name": "motivo_anulacion",
+          "type": "varchar(250)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_pagos_sesion": {
+          "name": "idx_pagos_sesion",
+          "columns": [
+            {
+              "expression": "caja_sesion_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_pagos_fecha": {
+          "name": "idx_pagos_fecha",
+          "columns": [
+            {
+              "expression": "fecha_pago",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "pagos_caja_sesion_id_cajas_sesiones_id_caja_sesion_fk": {
+          "name": "pagos_caja_sesion_id_cajas_sesiones_id_caja_sesion_fk",
+          "tableFrom": "pagos",
+          "tableTo": "cajas_sesiones",
+          "columnsFrom": ["caja_sesion_id"],
+          "columnsTo": ["id_caja_sesion"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "pagos_usuario_anulacion_id_user_id_fk": {
+          "name": "pagos_usuario_anulacion_id_user_id_fk",
+          "tableFrom": "pagos",
+          "tableTo": "user",
+          "columnsFrom": ["usuario_anulacion_id"],
+          "columnsTo": ["id"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "chk_importe_pago": {
+          "name": "chk_importe_pago",
+          "value": "\"pagos\".\"importe_total\" > 0"
+        },
+        "chk_estado_pago": {
+          "name": "chk_estado_pago",
+          "value": "\"pagos\".\"estado\" IN ('EFECTUADO', 'ANULADO')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.plan_pago_deudas_consolidadas": {
+      "name": "plan_pago_deudas_consolidadas",
+      "schema": "",
+      "columns": {
+        "plan_pago_id": {
+          "name": "plan_pago_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "comprobante_id": {
+          "name": "comprobante_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "plan_pago_deudas_consolidadas_plan_pago_id_planes_pago_id_plan_pago_fk": {
+          "name": "plan_pago_deudas_consolidadas_plan_pago_id_planes_pago_id_plan_pago_fk",
+          "tableFrom": "plan_pago_deudas_consolidadas",
+          "tableTo": "planes_pago",
+          "columnsFrom": ["plan_pago_id"],
+          "columnsTo": ["id_plan_pago"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "plan_pago_deudas_consolidadas_comprobante_id_comprobantes_id_comprobante_fk": {
+          "name": "plan_pago_deudas_consolidadas_comprobante_id_comprobantes_id_comprobante_fk",
+          "tableFrom": "plan_pago_deudas_consolidadas",
+          "tableTo": "comprobantes",
+          "columnsFrom": ["comprobante_id"],
+          "columnsTo": ["id_comprobante"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "plan_pago_deudas_consolidadas_plan_pago_id_comprobante_id_pk": {
+          "name": "plan_pago_deudas_consolidadas_plan_pago_id_comprobante_id_pk",
+          "columns": ["plan_pago_id", "comprobante_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.planes_pago": {
+      "name": "planes_pago",
+      "schema": "",
+      "columns": {
+        "id_plan_pago": {
+          "name": "id_plan_pago",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "cuenta_tributaria_id": {
+          "name": "cuenta_tributaria_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fecha_formalizacion": {
+          "name": "fecha_formalizacion",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "cantidad_cuotas_plan": {
+          "name": "cantidad_cuotas_plan",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado": {
+          "name": "estado",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'VIGENTE'"
+        },
+        "monto_nominal_consolidado": {
+          "name": "monto_nominal_consolidado",
+          "type": "numeric(15, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "monto_interes_consolidado": {
+          "name": "monto_interes_consolidado",
+          "type": "numeric(15, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "monto_gastos_administrativos": {
+          "name": "monto_gastos_administrativos",
+          "type": "numeric(15, 2)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'0'"
+        },
+        "decreto_autorizacion": {
+          "name": "decreto_autorizacion",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observaciones": {
+          "name": "observaciones",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_planes_cuenta": {
+          "name": "idx_planes_cuenta",
+          "columns": [
+            {
+              "expression": "cuenta_tributaria_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "planes_pago_cuenta_tributaria_id_cuentas_tributarias_id_cuenta_tributaria_fk": {
+          "name": "planes_pago_cuenta_tributaria_id_cuentas_tributarias_id_cuenta_tributaria_fk",
+          "tableFrom": "planes_pago",
+          "tableTo": "cuentas_tributarias",
+          "columnsFrom": ["cuenta_tributaria_id"],
+          "columnsTo": ["id_cuenta_tributaria"],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "chk_cuotas_plan": {
+          "name": "chk_cuotas_plan",
+          "value": "\"planes_pago\".\"cantidad_cuotas_plan\" > 0"
+        },
+        "chk_estado_plan": {
+          "name": "chk_estado_plan",
+          "value": "\"planes_pago\".\"estado\" IN ('VIGENTE', 'CANCELADO', 'CADUCO', 'ANULADO')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.tributos": {
+      "name": "tributos",
+      "schema": "",
+      "columns": {
+        "id_tributo": {
+          "name": "id_tributo",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nombre": {
+          "name": "nombre",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "abreviatura": {
+          "name": "abreviatura",
+          "type": "varchar(15)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "activo": {
+          "name": "activo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "pago_electronico_link": {
+          "name": "pago_electronico_link",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "pago_electronico_banelco": {
+          "name": "pago_electronico_banelco",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "creado_en": {
+          "name": "creado_en",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tributos_nombre_unique": {
+          "name": "tributos_nombre_unique",
+          "nullsNotDistinct": false,
+          "columns": ["nombre"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

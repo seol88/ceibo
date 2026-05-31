@@ -98,3 +98,4 @@ export const accountRelations = relations(account, ({ one }) => ({
 }));
 
 export * from "./personas-domicilios";
+export * from "./facturacion-cuenta-corriente-cajas";
