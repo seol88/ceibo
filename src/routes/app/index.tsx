@@ -40,7 +40,7 @@ function AppPage() {
                   void authClient.signOut({
                     fetchOptions: {
                       onSuccess: () => {
-                        window.location.href = "/login";
+                        window.location.href = "/";
                       },
                     },
                   });
