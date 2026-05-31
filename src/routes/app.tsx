@@ -28,6 +28,7 @@ const DRAWER_ID = "app-drawer";
 
 const navItems = [
   { to: "/app", label: "Inicio", exact: true },
+  { to: "/app/personas", label: "Personas" },
   { to: "/app/personas/nuevo", label: "Alta de persona" },
 ];
 

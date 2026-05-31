@@ -2,18 +2,13 @@ import { createFileRoute, useNavigate } from "@tanstack/solid-router";
 import { createQuery } from "@tanstack/solid-query";
 import { createSignal, Show } from "solid-js";
 
-import { getCatalogos, createPersonaCompleta } from "../../../lib/personas.functions";
-import Alert from "../../../components/ui/Alert";
-import Button from "../../../components/ui/Button";
-import PersonaFormSection, {
-  type PersonaFormData,
-} from "../../../components/personas/PersonaFormSection";
-import DomicilioFormSection, {
-  type DomicilioFormData,
-} from "../../../components/personas/DomicilioFormSection";
-import ContactoFormSection, {
-  type ContactoFormData,
-} from "../../../components/personas/ContactoFormSection";
+import { getCatalogos, createPersonaCompleta } from "@lib/personas.functions";
+import { parseCreatePersonaCompletaForm } from "@lib/personas.schemas";
+import Alert from "@cmp/ui/Alert";
+import Button from "@cmp/ui/Button";
+import PersonaFormSection, { type PersonaFormData } from "@cmp/personas/PersonaFormSection";
+import DomicilioFormSection, { type DomicilioFormData } from "@cmp/personas/DomicilioFormSection";
+import ContactoFormSection, { type ContactoFormData } from "@cmp/personas/ContactoFormSection";
 
 export const Route = createFileRoute("/app/personas/nuevo")({
   component: NuevaPersonaPage,
@@ -77,40 +72,20 @@ function NuevaPersonaPage() {
     setIsSubmitting(true);
 
     try {
-      const p = persona();
-      const d = domicilio();
-      const c = contacto();
-
-      if (!p.condicionIvaId) {
-        throw new Error("La condición frente al IVA es obligatoria");
-      }
-
-      await createPersonaCompleta({
-        data: {
-          persona: {
-            ...p,
-            condicionIvaId: Number(p.condicionIvaId),
-            tipoDocumentoId: p.tipoDocumentoId ? Number(p.tipoDocumentoId) : undefined,
-          },
-          domicilio: {
-            ...d,
-            localidadId: Number(d.localidadId),
-          },
-          contacto: c.valor
-            ? {
-                ...c,
-                tipoContactoId: Number(c.tipoContactoId),
-              }
-            : undefined,
-        },
+      const data = parseCreatePersonaCompletaForm({
+        persona: persona(),
+        domicilio: domicilio(),
+        contacto: contacto(),
       });
+
+      await createPersonaCompleta({ data });
 
       setSuccess("Persona creada correctamente.");
       setTimeout(() => {
         void navigate({ to: "/app" });
       }, 1200);
-    } catch (err: any) {
-      setError(err.message || "Ocurrió un error al guardar la persona.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Ocurrió un error al guardar la persona.");
     } finally {
       setIsSubmitting(false);
     }

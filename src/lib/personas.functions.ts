@@ -1,4 +1,6 @@
 import { createServerFn } from "@tanstack/solid-start";
+import { count, desc, eq } from "drizzle-orm";
+
 import { db } from "../db";
 import {
   personas,
@@ -12,6 +14,50 @@ import {
   provincias,
   localidades,
 } from "../db/schema";
+import {
+  createPersonaCompletaInputSchema,
+  getPersonasPaginatedInputSchema,
+  parseInput,
+} from "./personas.schemas";
+
+export const getPersonasPaginated = createServerFn({ method: "GET" })
+  .inputValidator((data: unknown) => parseInput(getPersonasPaginatedInputSchema, data))
+  .handler(async ({ data }) => {
+    const { page, pageSize } = data;
+    const offset = (page - 1) * pageSize;
+    const where = eq(personas.baja, false);
+
+    const [{ total }] = await db.select({ total: count() }).from(personas).where(where);
+
+    const items = await db
+      .select({
+        idPersona: personas.idPersona,
+        tipoPersona: personas.tipoPersona,
+        cuitCuil: personas.cuitCuil,
+        apellido: personas.apellido,
+        nombre: personas.nombre,
+        razonSocial: personas.razonSocial,
+        nombreFantasia: personas.nombreFantasia,
+        numeroDocumento: personas.numeroDocumento,
+        condicionIva: condicionesIva.descripcion,
+        tipoDocumento: tiposDocumento.descripcion,
+      })
+      .from(personas)
+      .innerJoin(condicionesIva, eq(personas.condicionIvaId, condicionesIva.idCondicionIva))
+      .leftJoin(tiposDocumento, eq(personas.tipoDocumentoId, tiposDocumento.idTipoDocumento))
+      .where(where)
+      .orderBy(desc(personas.creadoEn))
+      .limit(pageSize)
+      .offset(offset);
+
+    return {
+      items,
+      total,
+      page,
+      pageSize,
+      totalPages: Math.max(1, Math.ceil(total / pageSize)),
+    };
+  });
 
 export const getCatalogos = createServerFn({ method: "GET" }).handler(async () => {
   const [condiciones, tiposDoc, tiposCont, listaPaises, listaProvincias, listaLocalidades] =
@@ -35,32 +81,23 @@ export const getCatalogos = createServerFn({ method: "GET" }).handler(async () =
 });
 
 export const createPersonaCompleta = createServerFn({ method: "POST" })
-  .inputValidator((data: unknown) => {
-    if (!data || typeof data !== "object") {
-      throw new Error("Invalid data");
-    }
-    return data as any;
-  })
+  .inputValidator((data: unknown) => parseInput(createPersonaCompletaInputSchema, data))
   .handler(async ({ data }) => {
-    if (!data?.persona) {
-      throw new Error("Faltan datos de persona");
-    }
-
     return await db.transaction(async (trx) => {
       const [personaInsertada] = await trx
         .insert(personas)
         .values({
           tipoPersona: data.persona.tipoPersona,
-          cuitCuil: data.persona.cuitCuil || null,
+          cuitCuil: data.persona.cuitCuil ?? null,
           condicionIvaId: data.persona.condicionIvaId,
-          tipoDocumentoId: data.persona.tipoDocumentoId || null,
-          numeroDocumento: data.persona.numeroDocumento || null,
-          apellido: data.persona.apellido || null,
-          nombre: data.persona.nombre || null,
-          razonSocial: data.persona.razonSocial || null,
-          nombreFantasia: data.persona.nombreFantasia || null,
-          sexo: data.persona.sexo || null,
-          fechaNacimientoConstitucion: data.persona.fechaNacimientoConstitucion || null,
+          tipoDocumentoId: data.persona.tipoDocumentoId ?? null,
+          numeroDocumento: data.persona.numeroDocumento ?? null,
+          apellido: data.persona.apellido ?? null,
+          nombre: data.persona.nombre ?? null,
+          razonSocial: data.persona.razonSocial ?? null,
+          nombreFantasia: data.persona.nombreFantasia ?? null,
+          sexo: data.persona.sexo ?? null,
+          fechaNacimientoConstitucion: data.persona.fechaNacimientoConstitucion ?? null,
           jubilado: data.persona.jubilado ?? false,
         })
         .returning();
@@ -71,18 +108,18 @@ export const createPersonaCompleta = createServerFn({ method: "POST" })
         const [domicilioInsertado] = await trx
           .insert(domicilios)
           .values({
-            calleNombreAlternativo: data.domicilio.calleNombreAlternativo,
-            altura: data.domicilio.altura ? Number(data.domicilio.altura) : null,
-            piso: data.domicilio.piso || null,
-            depto: data.domicilio.depto || null,
-            bloque: data.domicilio.bloque || null,
-            manzana: data.domicilio.manzana || null,
-            lote: data.domicilio.lote || null,
+            calleNombreAlternativo: data.domicilio.calleNombreAlternativo ?? null,
+            altura: data.domicilio.altura ?? null,
+            piso: data.domicilio.piso ?? null,
+            depto: data.domicilio.depto ?? null,
+            bloque: data.domicilio.bloque ?? null,
+            manzana: data.domicilio.manzana ?? null,
+            lote: data.domicilio.lote ?? null,
             localidadId: data.domicilio.localidadId,
-            barrioId: data.domicilio.barrioId || null,
+            barrioId: data.domicilio.barrioId ?? null,
             codigoPostal: data.domicilio.codigoPostal,
-            latitud: data.domicilio.latitud || null,
-            longitud: data.domicilio.longitud || null,
+            latitud: data.domicilio.latitud ?? null,
+            longitud: data.domicilio.longitud ?? null,
           })
           .returning();
 
@@ -91,7 +128,7 @@ export const createPersonaCompleta = createServerFn({ method: "POST" })
           domicilioId: domicilioInsertado.idDomicilio,
           tipoDomicilio: data.domicilio.tipoDomicilio,
           principal: data.domicilio.principal ?? true,
-          observaciones: data.domicilio.observaciones || null,
+          observaciones: data.domicilio.observaciones ?? null,
         });
       }
 
@@ -102,7 +139,7 @@ export const createPersonaCompleta = createServerFn({ method: "POST" })
           valor: data.contacto.valor,
           esPrincipal: data.contacto.esPrincipal ?? false,
           recibeNotificaciones: data.contacto.recibeNotificaciones ?? false,
-          observaciones: data.contacto.observaciones || null,
+          observaciones: data.contacto.observaciones ?? null,
         });
       }
 
