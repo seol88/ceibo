@@ -31,6 +31,7 @@ const navItems = [
   { to: "/app", label: "Inicio", exact: true, adminOnly: false },
   { to: "/app/personas", label: "Personas", adminOnly: false },
   { to: "/app/personas/nuevo", label: "Alta de persona", adminOnly: false },
+  { to: "/app/tributos", label: "Tributos", adminOnly: false },
   { to: "/app/usuarios", label: "Usuarios", adminOnly: true },
   { to: "/app/usuarios/nuevo", label: "Alta de usuario", adminOnly: true },
 ];
