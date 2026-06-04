@@ -13,3 +13,5 @@ __unconfig*
 !.vscode/
 !.vscode/settings.json
 !.vscode/extensions.json
+.cursorrules
+.cursor

@@ -18,7 +18,7 @@ function AppPage() {
             <button
               type="button"
               class="btn btn-primary"
-              onClick={() => navigate({ to: "/app/personas/nuevo" })}
+              onClick={() => void navigate({ to: "/app/personas/nuevo" })}
             >
               Alta de persona
             </button>

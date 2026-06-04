@@ -225,3 +225,72 @@ export function parseCreatePersonaCompletaForm(data: unknown): CreatePersonaComp
   const raw = parseInput(createPersonaCompletaFormRawSchema, data);
   return parseInput(createPersonaCompletaInputSchema, toCreatePersonaCompletaInput(raw));
 }
+
+const trimmedString = v.pipe(
+  v.string(),
+  v.transform((value) => value.trim()),
+);
+
+export const searchPersonasInputSchema = v.pipe(
+  recordFromUnknown,
+  v.object({
+    q: trimmedString,
+    limit: v.optional(
+      v.pipe(
+        v.union([v.number(), v.string(), v.undefined_()]),
+        v.transform((value) => {
+          const parsed = Math.trunc(Number(value)) || 30;
+          return Math.min(50, Math.max(1, parsed));
+        }),
+      ),
+      30,
+    ),
+  }),
+);
+
+export const getPersonaInputSchema = v.pipe(
+  recordFromUnknown,
+  v.object({
+    idPersona: v.pipe(
+      v.union([v.number(), v.string()]),
+      v.transform((value) => Math.trunc(Number(value))),
+      v.minValue(1, "Persona inválida"),
+    ),
+  }),
+);
+
+export const updatePersonaCompletaInputSchema = v.object({
+  idPersona: v.pipe(v.number(), v.minValue(1, "Persona inválida")),
+  persona: personaInputSchema,
+  domicilio: v.optional(domicilioInputSchema),
+  contacto: contactoInputSchema,
+});
+
+export type UpdatePersonaCompletaInput = v.InferOutput<typeof updatePersonaCompletaInputSchema>;
+
+const updatePersonaCompletaFormRawSchema = v.object({
+  idPersona: v.union([v.number(), v.string()]),
+  persona: personaFormSchema,
+  domicilio: domicilioFormSchema,
+  contacto: contactoFormSchema,
+});
+
+function toUpdatePersonaCompletaInput(
+  input: v.InferOutput<typeof updatePersonaCompletaFormRawSchema>,
+): UpdatePersonaCompletaInput {
+  const createInput = toCreatePersonaCompletaInput({
+    persona: input.persona,
+    domicilio: input.domicilio,
+    contacto: input.contacto,
+  });
+
+  return {
+    idPersona: Number(input.idPersona),
+    ...createInput,
+  };
+}
+
+export function parseUpdatePersonaCompletaForm(data: unknown): UpdatePersonaCompletaInput {
+  const raw = parseInput(updatePersonaCompletaFormRawSchema, data);
+  return parseInput(updatePersonaCompletaInputSchema, toUpdatePersonaCompletaInput(raw));
+}

@@ -3,6 +3,7 @@ import { createQuery } from "@tanstack/solid-query";
 import { createSignal, Show } from "solid-js";
 
 import { getCatalogos, createPersonaCompleta } from "@lib/personas.functions";
+import { invalidatePersonasQueries, personasQueryKeys } from "@lib/personas.queries";
 import { parseCreatePersonaCompletaForm } from "@lib/personas.schemas";
 import Alert from "@cmp/ui/Alert";
 import Button from "@cmp/ui/Button";
@@ -18,7 +19,7 @@ function NuevaPersonaPage() {
   const navigate = useNavigate();
 
   const catalogosQuery = createQuery(() => ({
-    queryKey: ["catalogos"],
+    queryKey: personasQueryKeys.catalogos(),
     queryFn: () => getCatalogos(),
     staleTime: 1000 * 60 * 60 * 1,
   }));
@@ -62,13 +63,11 @@ function NuevaPersonaPage() {
   });
 
   const [error, setError] = createSignal<string | null>(null);
-  const [success, setSuccess] = createSignal<string | null>(null);
   const [isSubmitting, setIsSubmitting] = createSignal(false);
 
   const handleSubmit = async (e: SubmitEvent) => {
     e.preventDefault();
     setError(null);
-    setSuccess(null);
     setIsSubmitting(true);
 
     try {
@@ -78,12 +77,13 @@ function NuevaPersonaPage() {
         contacto: contacto(),
       });
 
-      await createPersonaCompleta({ data });
+      const result = await createPersonaCompleta({ data });
+      await invalidatePersonasQueries(result.idPersona);
 
-      setSuccess("Persona creada correctamente.");
-      setTimeout(() => {
-        void navigate({ to: "/app" });
-      }, 1200);
+      void navigate({
+        to: "/app/personas/$personaId",
+        params: { personaId: String(result.idPersona) },
+      });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Ocurrió un error al guardar la persona.");
     } finally {
@@ -95,10 +95,9 @@ function NuevaPersonaPage() {
     <div class="mx-auto max-w-3xl">
       <div class="card bg-base-100 shadow-xl">
         <div class="card-body">
-          <h1 class="card-title text-2xl">Alta de persona</h1>
+          <h2 class="card-title text-2xl">Alta de persona</h2>
 
           <Alert type="error" message={error() || ""} />
-          <Alert type="success" message={success() || ""} />
 
           <Show
             when={catalogosQuery.data}
@@ -133,7 +132,11 @@ function NuevaPersonaPage() {
               />
 
               <div class="card-actions justify-end gap-2">
-                <Button type="button" variant="ghost" onClick={() => navigate({ to: "/app" })}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => navigate({ to: "/app/personas" })}
+                >
                   Cancelar
                 </Button>
                 <Button type="submit" loading={isSubmitting()} disabled={isSubmitting()}>
