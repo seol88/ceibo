@@ -1,8 +1,5 @@
 import * as v from "valibot";
 
-export const DEFAULT_PAGE_SIZE = 20;
-const MAX_PAGE_SIZE = 100;
-
 export function parseInput<T>(schema: v.GenericSchema<unknown, T>, data: unknown): T {
   const result = v.safeParse(schema, data);
   if (!result.success) {
@@ -16,46 +13,23 @@ const recordFromUnknown = v.pipe(
   v.transform((data) => (data && typeof data === "object" && !Array.isArray(data) ? data : {})),
 );
 
-const pageSchema = v.optional(
-  v.pipe(
-    v.union([v.number(), v.string(), v.undefined_()]),
-    v.transform((value) => Math.max(1, Math.trunc(Number(value)) || 1)),
-  ),
-  1,
-);
-
-export const usuariosListSearchSchema = v.pipe(
-  recordFromUnknown,
-  v.object({
-    page: pageSchema,
-  }),
-);
-
-export type UsuariosListSearch = v.InferOutput<typeof usuariosListSearchSchema>;
-
-export const getUsuariosPaginatedInputSchema = v.pipe(
-  recordFromUnknown,
-  v.object({
-    page: pageSchema,
-    pageSize: v.optional(
-      v.pipe(
-        v.union([v.number(), v.string(), v.undefined_()]),
-        v.transform((value) => {
-          const parsed = Math.trunc(Number(value)) || DEFAULT_PAGE_SIZE;
-          return Math.min(MAX_PAGE_SIZE, Math.max(1, parsed));
-        }),
-      ),
-      DEFAULT_PAGE_SIZE,
-    ),
-  }),
-);
+const userIdSchema = v.pipe(v.string(), v.minLength(1, "El usuario es obligatorio"));
 
 export const getUsuarioInputSchema = v.pipe(
   recordFromUnknown,
   v.object({
-    userId: v.pipe(v.string(), v.minLength(1, "El usuario es obligatorio")),
+    userId: userIdSchema,
   }),
 );
+
+const banUsuarioInputSchema = v.object({
+  userId: userIdSchema,
+  banReason: v.optional(v.pipe(v.string(), v.trim())),
+});
+
+const unbanUsuarioInputSchema = v.object({
+  userId: userIdSchema,
+});
 
 const usuarioRoleSchema = v.picklist(["user", "admin"], "El rol es inválido");
 
@@ -138,4 +112,12 @@ export function parseUpdateUsuarioInput(data: unknown): UpdateUsuarioInput & { u
 
 export function parseGetUsuarioInput(data: unknown) {
   return parseInput(getUsuarioInputSchema, data);
+}
+
+export function parseBanUsuarioInput(data: unknown) {
+  return parseInput(banUsuarioInputSchema, data);
+}
+
+export function parseUnbanUsuarioInput(data: unknown) {
+  return parseInput(unbanUsuarioInputSchema, data);
 }

@@ -1,14 +1,14 @@
 import { createServerFn } from "@tanstack/solid-start";
-import { count, desc } from "drizzle-orm";
+import { asc, ne } from "drizzle-orm";
 
 import { db } from "../db";
 import { user } from "../db/schema";
 import { auth } from "./auth";
 import {
-  getUsuariosPaginatedInputSchema,
+  parseBanUsuarioInput,
   parseCreateUsuarioInput,
   parseGetUsuarioInput,
-  parseInput,
+  parseUnbanUsuarioInput,
   parseUpdateUsuarioInput,
 } from "./usuarios.schemas";
 
@@ -20,40 +20,21 @@ function authErrorMessage(error: unknown, fallback: string) {
   return fallback;
 }
 
-export const getUsuariosPaginated = createServerFn({ method: "GET" })
-  .inputValidator((data: unknown) => parseInput(getUsuariosPaginatedInputSchema, data))
-  .handler(async ({ data }) => {
-    const { requireAdminSession } = await import("./auth.server");
-    await requireAdminSession();
+export const getUsuariosList = createServerFn({ method: "GET" }).handler(async () => {
+  const { requireAdminSession } = await import("./auth.server");
+  const session = await requireAdminSession();
 
-    const { page, pageSize } = data;
-    const offset = (page - 1) * pageSize;
-
-    const [{ total }] = await db.select({ total: count() }).from(user);
-
-    const items = await db
-      .select({
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        emailVerified: user.emailVerified,
-        role: user.role,
-        banned: user.banned,
-        createdAt: user.createdAt,
-      })
-      .from(user)
-      .orderBy(desc(user.createdAt))
-      .limit(pageSize)
-      .offset(offset);
-
-    return {
-      items,
-      total,
-      page,
-      pageSize,
-      totalPages: Math.max(1, Math.ceil(total / pageSize)),
-    };
-  });
+  return db
+    .select({
+      id: user.id,
+      name: user.name,
+      role: user.role,
+      banned: user.banned,
+    })
+    .from(user)
+    .where(ne(user.id, session.user.id))
+    .orderBy(asc(user.name));
+});
 
 export const getUsuario = createServerFn({ method: "GET" })
   .inputValidator((data: unknown) => parseGetUsuarioInput(data))
@@ -149,5 +130,51 @@ export const updateUsuario = createServerFn({ method: "POST" })
       return { success: true };
     } catch (error) {
       throw new Error(authErrorMessage(error, "No se pudo actualizar el usuario"));
+    }
+  });
+
+export const banUsuario = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => parseBanUsuarioInput(data))
+  .handler(async ({ data }) => {
+    const { requireAdminSession, getAuthRequestHeaders } = await import("./auth.server");
+    const session = await requireAdminSession();
+
+    if (session.user.id === data.userId) {
+      throw new Error("No podés suspender tu propia cuenta");
+    }
+
+    const headers = getAuthRequestHeaders();
+
+    try {
+      await auth.api.banUser({
+        body: {
+          userId: data.userId,
+          banReason: data.banReason,
+        },
+        headers,
+      });
+
+      return { success: true };
+    } catch (error) {
+      throw new Error(authErrorMessage(error, "No se pudo suspender el usuario"));
+    }
+  });
+
+export const unbanUsuario = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => parseUnbanUsuarioInput(data))
+  .handler(async ({ data }) => {
+    const { requireAdminSession, getAuthRequestHeaders } = await import("./auth.server");
+    await requireAdminSession();
+    const headers = getAuthRequestHeaders();
+
+    try {
+      await auth.api.unbanUser({
+        body: { userId: data.userId },
+        headers,
+      });
+
+      return { success: true };
+    } catch (error) {
+      throw new Error(authErrorMessage(error, "No se pudo reactivar el usuario"));
     }
   });

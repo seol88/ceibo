@@ -2,7 +2,7 @@ import { queryClient } from "./query-client";
 
 export const usuariosQueryKeys = {
   all: ["usuarios"] as const,
-  list: (page: number) => [...usuariosQueryKeys.all, page] as const,
+  list: () => [...usuariosQueryKeys.all, "list"] as const,
   detail: (userId: string) => ["usuario", userId] as const,
 };
 

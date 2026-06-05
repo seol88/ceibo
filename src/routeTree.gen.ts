@@ -13,6 +13,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app/index'
+import { Route as AppUsuariosRouteRouteImport } from './routes/app/usuarios/route'
 import { Route as AppTributosRouteRouteImport } from './routes/app/tributos/route'
 import { Route as AppPersonasRouteRouteImport } from './routes/app/personas/route'
 import { Route as AppUsuariosIndexRouteImport } from './routes/app/usuarios/index'
@@ -46,6 +47,11 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppUsuariosRouteRoute = AppUsuariosRouteRouteImport.update({
+  id: '/usuarios',
+  path: '/usuarios',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppTributosRouteRoute = AppTributosRouteRouteImport.update({
   id: '/tributos',
   path: '/tributos',
@@ -57,9 +63,9 @@ const AppPersonasRouteRoute = AppPersonasRouteRouteImport.update({
   getParentRoute: () => AppRoute,
 } as any)
 const AppUsuariosIndexRoute = AppUsuariosIndexRouteImport.update({
-  id: '/usuarios/',
-  path: '/usuarios/',
-  getParentRoute: () => AppRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppUsuariosRouteRoute,
 } as any)
 const AppTributosIndexRoute = AppTributosIndexRouteImport.update({
   id: '/',
@@ -72,14 +78,14 @@ const AppPersonasIndexRoute = AppPersonasIndexRouteImport.update({
   getParentRoute: () => AppPersonasRouteRoute,
 } as any)
 const AppUsuariosNuevoRoute = AppUsuariosNuevoRouteImport.update({
-  id: '/usuarios/nuevo',
-  path: '/usuarios/nuevo',
-  getParentRoute: () => AppRoute,
+  id: '/nuevo',
+  path: '/nuevo',
+  getParentRoute: () => AppUsuariosRouteRoute,
 } as any)
 const AppUsuariosUserIdRoute = AppUsuariosUserIdRouteImport.update({
-  id: '/usuarios/$userId',
-  path: '/usuarios/$userId',
-  getParentRoute: () => AppRoute,
+  id: '/$userId',
+  path: '/$userId',
+  getParentRoute: () => AppUsuariosRouteRoute,
 } as any)
 const AppTributosNuevoRoute = AppTributosNuevoRouteImport.update({
   id: '/nuevo',
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/app/personas': typeof AppPersonasRouteRouteWithChildren
   '/app/tributos': typeof AppTributosRouteRouteWithChildren
+  '/app/usuarios': typeof AppUsuariosRouteRouteWithChildren
   '/app/': typeof AppIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/app/personas/$personaId': typeof AppPersonasPersonaIdRoute
@@ -147,6 +154,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/app/personas': typeof AppPersonasRouteRouteWithChildren
   '/app/tributos': typeof AppTributosRouteRouteWithChildren
+  '/app/usuarios': typeof AppUsuariosRouteRouteWithChildren
   '/app/': typeof AppIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/app/personas/$personaId': typeof AppPersonasPersonaIdRoute
@@ -167,6 +175,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/app/personas'
     | '/app/tributos'
+    | '/app/usuarios'
     | '/app/'
     | '/api/auth/$'
     | '/app/personas/$personaId'
@@ -200,6 +209,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/app/personas'
     | '/app/tributos'
+    | '/app/usuarios'
     | '/app/'
     | '/api/auth/$'
     | '/app/personas/$personaId'
@@ -250,6 +260,13 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/usuarios': {
+      id: '/app/usuarios'
+      path: '/usuarios'
+      fullPath: '/app/usuarios'
+      preLoaderRoute: typeof AppUsuariosRouteRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/tributos': {
       id: '/app/tributos'
       path: '/tributos'
@@ -266,10 +283,10 @@ declare module '@tanstack/solid-router' {
     }
     '/app/usuarios/': {
       id: '/app/usuarios/'
-      path: '/usuarios'
+      path: '/'
       fullPath: '/app/usuarios/'
       preLoaderRoute: typeof AppUsuariosIndexRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppUsuariosRouteRoute
     }
     '/app/tributos/': {
       id: '/app/tributos/'
@@ -287,17 +304,17 @@ declare module '@tanstack/solid-router' {
     }
     '/app/usuarios/nuevo': {
       id: '/app/usuarios/nuevo'
-      path: '/usuarios/nuevo'
+      path: '/nuevo'
       fullPath: '/app/usuarios/nuevo'
       preLoaderRoute: typeof AppUsuariosNuevoRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppUsuariosRouteRoute
     }
     '/app/usuarios/$userId': {
       id: '/app/usuarios/$userId'
-      path: '/usuarios/$userId'
+      path: '/$userId'
       fullPath: '/app/usuarios/$userId'
       preLoaderRoute: typeof AppUsuariosUserIdRouteImport
-      parentRoute: typeof AppRoute
+      parentRoute: typeof AppUsuariosRouteRoute
     }
     '/app/tributos/nuevo': {
       id: '/app/tributos/nuevo'
@@ -367,22 +384,33 @@ const AppTributosRouteRouteChildren: AppTributosRouteRouteChildren = {
 const AppTributosRouteRouteWithChildren =
   AppTributosRouteRoute._addFileChildren(AppTributosRouteRouteChildren)
 
-interface AppRouteChildren {
-  AppPersonasRouteRoute: typeof AppPersonasRouteRouteWithChildren
-  AppTributosRouteRoute: typeof AppTributosRouteRouteWithChildren
-  AppIndexRoute: typeof AppIndexRoute
+interface AppUsuariosRouteRouteChildren {
   AppUsuariosUserIdRoute: typeof AppUsuariosUserIdRoute
   AppUsuariosNuevoRoute: typeof AppUsuariosNuevoRoute
   AppUsuariosIndexRoute: typeof AppUsuariosIndexRoute
 }
 
-const AppRouteChildren: AppRouteChildren = {
-  AppPersonasRouteRoute: AppPersonasRouteRouteWithChildren,
-  AppTributosRouteRoute: AppTributosRouteRouteWithChildren,
-  AppIndexRoute: AppIndexRoute,
+const AppUsuariosRouteRouteChildren: AppUsuariosRouteRouteChildren = {
   AppUsuariosUserIdRoute: AppUsuariosUserIdRoute,
   AppUsuariosNuevoRoute: AppUsuariosNuevoRoute,
   AppUsuariosIndexRoute: AppUsuariosIndexRoute,
+}
+
+const AppUsuariosRouteRouteWithChildren =
+  AppUsuariosRouteRoute._addFileChildren(AppUsuariosRouteRouteChildren)
+
+interface AppRouteChildren {
+  AppPersonasRouteRoute: typeof AppPersonasRouteRouteWithChildren
+  AppTributosRouteRoute: typeof AppTributosRouteRouteWithChildren
+  AppUsuariosRouteRoute: typeof AppUsuariosRouteRouteWithChildren
+  AppIndexRoute: typeof AppIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppPersonasRouteRoute: AppPersonasRouteRouteWithChildren,
+  AppTributosRouteRoute: AppTributosRouteRouteWithChildren,
+  AppUsuariosRouteRoute: AppUsuariosRouteRouteWithChildren,
+  AppIndexRoute: AppIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

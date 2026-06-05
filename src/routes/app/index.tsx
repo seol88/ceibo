@@ -15,13 +15,7 @@ function AppPage() {
           <p>Bienvenido a la aplicación.</p>
 
           <div class="card-actions justify-end">
-            <button
-              type="button"
-              class="btn btn-primary"
-              onClick={() => void navigate({ to: "/app/personas/nuevo" })}
-            >
-              Alta de persona
-            </button>
+            <img src="/ceibo.svg" alt="Ceibo" class="h-60 w-60 mx-auto" />
           </div>
         </div>
       </div>

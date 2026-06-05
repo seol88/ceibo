@@ -32,7 +32,6 @@ const navItems = [
   { to: "/app/personas", label: "Personas", adminOnly: false },
   { to: "/app/tributos", label: "Tributos", adminOnly: false },
   { to: "/app/usuarios", label: "Usuarios", adminOnly: true },
-  { to: "/app/usuarios/nuevo", label: "Alta de usuario", adminOnly: true },
 ];
 
 function closeDrawer() {
@@ -69,11 +68,12 @@ function AppLayout() {
             </div>
             <div class="flex-1">
               <a href="/app" class="btn btn-ghost text-xl">
+                <img src="/ceibo.svg" alt="Ceibo" class="h-10 w-10" />
                 Ceibo
               </a>
             </div>
-            <div class="flex-none gap-2">
-              <span class="text-sm hidden sm:inline">{context().user.email}</span>
+            <div class="flex justify-end items-center gap-2">
+              <span class="text-sm hidden sm:inline">Bienvenido, {context().user.name}</span>
               <button
                 type="button"
                 class="btn btn-sm btn-outline"
@@ -92,7 +92,7 @@ function AppLayout() {
             </div>
           </header>
 
-          <main class="flex-1 p-4 sm:p-8">
+          <main class="flex-1 sm:p-2">
             <Outlet />
           </main>
         </div>
