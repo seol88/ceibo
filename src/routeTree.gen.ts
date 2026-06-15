@@ -16,15 +16,18 @@ import { Route as AppIndexRouteImport } from './routes/app/index'
 import { Route as AppUsuariosRouteRouteImport } from './routes/app/usuarios/route'
 import { Route as AppTributosRouteRouteImport } from './routes/app/tributos/route'
 import { Route as AppPersonasRouteRouteImport } from './routes/app/personas/route'
+import { Route as AppComprobantesRouteRouteImport } from './routes/app/comprobantes/route'
 import { Route as AppUsuariosIndexRouteImport } from './routes/app/usuarios/index'
 import { Route as AppTributosIndexRouteImport } from './routes/app/tributos/index'
 import { Route as AppPersonasIndexRouteImport } from './routes/app/personas/index'
+import { Route as AppComprobantesIndexRouteImport } from './routes/app/comprobantes/index'
 import { Route as AppUsuariosNuevoRouteImport } from './routes/app/usuarios/nuevo'
 import { Route as AppUsuariosUserIdRouteImport } from './routes/app/usuarios/$userId'
 import { Route as AppTributosNuevoRouteImport } from './routes/app/tributos/nuevo'
 import { Route as AppTributosTributoIdRouteImport } from './routes/app/tributos/$tributoId'
 import { Route as AppPersonasNuevoRouteImport } from './routes/app/personas/nuevo'
 import { Route as AppPersonasPersonaIdRouteImport } from './routes/app/personas/$personaId'
+import { Route as AppComprobantesNuevoRouteImport } from './routes/app/comprobantes/nuevo'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const LoginRoute = LoginRouteImport.update({
@@ -62,6 +65,11 @@ const AppPersonasRouteRoute = AppPersonasRouteRouteImport.update({
   path: '/personas',
   getParentRoute: () => AppRoute,
 } as any)
+const AppComprobantesRouteRoute = AppComprobantesRouteRouteImport.update({
+  id: '/comprobantes',
+  path: '/comprobantes',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppUsuariosIndexRoute = AppUsuariosIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -76,6 +84,11 @@ const AppPersonasIndexRoute = AppPersonasIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AppPersonasRouteRoute,
+} as any)
+const AppComprobantesIndexRoute = AppComprobantesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppComprobantesRouteRoute,
 } as any)
 const AppUsuariosNuevoRoute = AppUsuariosNuevoRouteImport.update({
   id: '/nuevo',
@@ -107,6 +120,11 @@ const AppPersonasPersonaIdRoute = AppPersonasPersonaIdRouteImport.update({
   path: '/$personaId',
   getParentRoute: () => AppPersonasRouteRoute,
 } as any)
+const AppComprobantesNuevoRoute = AppComprobantesNuevoRouteImport.update({
+  id: '/nuevo',
+  path: '/nuevo',
+  getParentRoute: () => AppComprobantesRouteRoute,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -117,17 +135,20 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/app/comprobantes': typeof AppComprobantesRouteRouteWithChildren
   '/app/personas': typeof AppPersonasRouteRouteWithChildren
   '/app/tributos': typeof AppTributosRouteRouteWithChildren
   '/app/usuarios': typeof AppUsuariosRouteRouteWithChildren
   '/app/': typeof AppIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/app/comprobantes/nuevo': typeof AppComprobantesNuevoRoute
   '/app/personas/$personaId': typeof AppPersonasPersonaIdRoute
   '/app/personas/nuevo': typeof AppPersonasNuevoRoute
   '/app/tributos/$tributoId': typeof AppTributosTributoIdRoute
   '/app/tributos/nuevo': typeof AppTributosNuevoRoute
   '/app/usuarios/$userId': typeof AppUsuariosUserIdRoute
   '/app/usuarios/nuevo': typeof AppUsuariosNuevoRoute
+  '/app/comprobantes/': typeof AppComprobantesIndexRoute
   '/app/personas/': typeof AppPersonasIndexRoute
   '/app/tributos/': typeof AppTributosIndexRoute
   '/app/usuarios/': typeof AppUsuariosIndexRoute
@@ -137,12 +158,14 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/app': typeof AppIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/app/comprobantes/nuevo': typeof AppComprobantesNuevoRoute
   '/app/personas/$personaId': typeof AppPersonasPersonaIdRoute
   '/app/personas/nuevo': typeof AppPersonasNuevoRoute
   '/app/tributos/$tributoId': typeof AppTributosTributoIdRoute
   '/app/tributos/nuevo': typeof AppTributosNuevoRoute
   '/app/usuarios/$userId': typeof AppUsuariosUserIdRoute
   '/app/usuarios/nuevo': typeof AppUsuariosNuevoRoute
+  '/app/comprobantes': typeof AppComprobantesIndexRoute
   '/app/personas': typeof AppPersonasIndexRoute
   '/app/tributos': typeof AppTributosIndexRoute
   '/app/usuarios': typeof AppUsuariosIndexRoute
@@ -152,17 +175,20 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/app/comprobantes': typeof AppComprobantesRouteRouteWithChildren
   '/app/personas': typeof AppPersonasRouteRouteWithChildren
   '/app/tributos': typeof AppTributosRouteRouteWithChildren
   '/app/usuarios': typeof AppUsuariosRouteRouteWithChildren
   '/app/': typeof AppIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/app/comprobantes/nuevo': typeof AppComprobantesNuevoRoute
   '/app/personas/$personaId': typeof AppPersonasPersonaIdRoute
   '/app/personas/nuevo': typeof AppPersonasNuevoRoute
   '/app/tributos/$tributoId': typeof AppTributosTributoIdRoute
   '/app/tributos/nuevo': typeof AppTributosNuevoRoute
   '/app/usuarios/$userId': typeof AppUsuariosUserIdRoute
   '/app/usuarios/nuevo': typeof AppUsuariosNuevoRoute
+  '/app/comprobantes/': typeof AppComprobantesIndexRoute
   '/app/personas/': typeof AppPersonasIndexRoute
   '/app/tributos/': typeof AppTributosIndexRoute
   '/app/usuarios/': typeof AppUsuariosIndexRoute
@@ -173,17 +199,20 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/login'
+    | '/app/comprobantes'
     | '/app/personas'
     | '/app/tributos'
     | '/app/usuarios'
     | '/app/'
     | '/api/auth/$'
+    | '/app/comprobantes/nuevo'
     | '/app/personas/$personaId'
     | '/app/personas/nuevo'
     | '/app/tributos/$tributoId'
     | '/app/tributos/nuevo'
     | '/app/usuarios/$userId'
     | '/app/usuarios/nuevo'
+    | '/app/comprobantes/'
     | '/app/personas/'
     | '/app/tributos/'
     | '/app/usuarios/'
@@ -193,12 +222,14 @@ export interface FileRouteTypes {
     | '/login'
     | '/app'
     | '/api/auth/$'
+    | '/app/comprobantes/nuevo'
     | '/app/personas/$personaId'
     | '/app/personas/nuevo'
     | '/app/tributos/$tributoId'
     | '/app/tributos/nuevo'
     | '/app/usuarios/$userId'
     | '/app/usuarios/nuevo'
+    | '/app/comprobantes'
     | '/app/personas'
     | '/app/tributos'
     | '/app/usuarios'
@@ -207,17 +238,20 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/login'
+    | '/app/comprobantes'
     | '/app/personas'
     | '/app/tributos'
     | '/app/usuarios'
     | '/app/'
     | '/api/auth/$'
+    | '/app/comprobantes/nuevo'
     | '/app/personas/$personaId'
     | '/app/personas/nuevo'
     | '/app/tributos/$tributoId'
     | '/app/tributos/nuevo'
     | '/app/usuarios/$userId'
     | '/app/usuarios/nuevo'
+    | '/app/comprobantes/'
     | '/app/personas/'
     | '/app/tributos/'
     | '/app/usuarios/'
@@ -281,6 +315,13 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof AppPersonasRouteRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/comprobantes': {
+      id: '/app/comprobantes'
+      path: '/comprobantes'
+      fullPath: '/app/comprobantes'
+      preLoaderRoute: typeof AppComprobantesRouteRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/usuarios/': {
       id: '/app/usuarios/'
       path: '/'
@@ -301,6 +342,13 @@ declare module '@tanstack/solid-router' {
       fullPath: '/app/personas/'
       preLoaderRoute: typeof AppPersonasIndexRouteImport
       parentRoute: typeof AppPersonasRouteRoute
+    }
+    '/app/comprobantes/': {
+      id: '/app/comprobantes/'
+      path: '/'
+      fullPath: '/app/comprobantes/'
+      preLoaderRoute: typeof AppComprobantesIndexRouteImport
+      parentRoute: typeof AppComprobantesRouteRoute
     }
     '/app/usuarios/nuevo': {
       id: '/app/usuarios/nuevo'
@@ -344,6 +392,13 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof AppPersonasPersonaIdRouteImport
       parentRoute: typeof AppPersonasRouteRoute
     }
+    '/app/comprobantes/nuevo': {
+      id: '/app/comprobantes/nuevo'
+      path: '/nuevo'
+      fullPath: '/app/comprobantes/nuevo'
+      preLoaderRoute: typeof AppComprobantesNuevoRouteImport
+      parentRoute: typeof AppComprobantesRouteRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -353,6 +408,19 @@ declare module '@tanstack/solid-router' {
     }
   }
 }
+
+interface AppComprobantesRouteRouteChildren {
+  AppComprobantesNuevoRoute: typeof AppComprobantesNuevoRoute
+  AppComprobantesIndexRoute: typeof AppComprobantesIndexRoute
+}
+
+const AppComprobantesRouteRouteChildren: AppComprobantesRouteRouteChildren = {
+  AppComprobantesNuevoRoute: AppComprobantesNuevoRoute,
+  AppComprobantesIndexRoute: AppComprobantesIndexRoute,
+}
+
+const AppComprobantesRouteRouteWithChildren =
+  AppComprobantesRouteRoute._addFileChildren(AppComprobantesRouteRouteChildren)
 
 interface AppPersonasRouteRouteChildren {
   AppPersonasPersonaIdRoute: typeof AppPersonasPersonaIdRoute
@@ -400,6 +468,7 @@ const AppUsuariosRouteRouteWithChildren =
   AppUsuariosRouteRoute._addFileChildren(AppUsuariosRouteRouteChildren)
 
 interface AppRouteChildren {
+  AppComprobantesRouteRoute: typeof AppComprobantesRouteRouteWithChildren
   AppPersonasRouteRoute: typeof AppPersonasRouteRouteWithChildren
   AppTributosRouteRoute: typeof AppTributosRouteRouteWithChildren
   AppUsuariosRouteRoute: typeof AppUsuariosRouteRouteWithChildren
@@ -407,6 +476,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppComprobantesRouteRoute: AppComprobantesRouteRouteWithChildren,
   AppPersonasRouteRoute: AppPersonasRouteRouteWithChildren,
   AppTributosRouteRoute: AppTributosRouteRouteWithChildren,
   AppUsuariosRouteRoute: AppUsuariosRouteRouteWithChildren,
