@@ -14,17 +14,17 @@ Referencia de esquema: `src/db/agua.ts`.
 
 ## Decisiones de alcance
 
-| Tema | Decisión |
-|------|----------|
-| Lote | Tabla `lotes` propia |
-| Integración tributaria | Comprobante del tributo **Agua** |
-| Tarifa | Cargo fijo mensual (≥ 0) + variable (precio fijo o escala progresiva) |
-| Sin lectura | Consumo estimado/promedio ingresado manualmente |
-| Cambio de titular | Nuevo titular hereda deuda pendiente |
-| Medidores | N:N lote ↔ medidor con historial de vigencia |
-| Solicitante | Cualquier persona; solicitante ≠ titular |
-| Facturación | Masiva por período |
-| Medidor | Número de serie único; marca y modelo opcionales |
+| Tema                   | Decisión                                                              |
+| ---------------------- | --------------------------------------------------------------------- |
+| Lote                   | Tabla `lotes` propia                                                  |
+| Integración tributaria | Comprobante del tributo **Agua**                                      |
+| Tarifa                 | Cargo fijo mensual (≥ 0) + variable (precio fijo o escala progresiva) |
+| Sin lectura            | Consumo estimado/promedio ingresado manualmente                       |
+| Cambio de titular      | Nuevo titular hereda deuda pendiente                                  |
+| Medidores              | N:N lote ↔ medidor con historial de vigencia                          |
+| Solicitante            | Cualquier persona; solicitante ≠ titular                              |
+| Facturación            | Masiva por período                                                    |
+| Medidor                | Número de serie único; marca y modelo opcionales                      |
 
 ## Plan por fases
 
@@ -59,10 +59,10 @@ Cada fase es entregable por sí sola. Las fases posteriores dependen de las ante
 
 **Entregables**
 
-- [ ] Server functions: listar, crear, editar, buscar por código/ubicación.
-- [ ] UI: listado + formulario alta/edición.
-- [ ] Enlace opcional a domicilio existente.
-- [ ] Entrada en navegación (`/app/agua/lotes` o similar).
+- [x] Server functions: listar, crear, editar, buscar por código/ubicación.
+- [x] UI: listado + formulario alta/edición.
+- [x] Enlace opcional a domicilio existente.
+- [x] Entrada en navegación (`/app/lotes`).
 
 **Alcance funcional**
 
@@ -88,12 +88,14 @@ Cada fase es entregable por sí sola. Las fases posteriores dependen de las ante
 - [ ] Server functions: ABM medidores; asociar / desasociar lote ↔ medidor.
 - [ ] UI: listado medidores; pantalla de asociación por lote.
 - [ ] Historial visible de `lotes_medidores` (fechas desde/hasta).
+- [ ] Rutas bajo `/app/agua/medidores` y entrada "Agua" en el menú principal (`src/routes/app.tsx`).
 
 **Alcance funcional**
 
 - Medidor: `numeroSerie` único obligatorio; `marca`, `modelo` opcionales.
 - Relación N:N: un lote puede tener varios medidores activos; un medidor puede servir a varios lotes.
 - Retiro de medidor: cerrar vigencia (`fechaHasta`) y actualizar `estado` del medidor.
+- **Rutas:** medidores en `/app/agua/medidores` (módulo agua). Los lotes siguen en `/app/lotes` (Fase 1).
 
 **Criterios de aceptación**
 
@@ -279,13 +281,13 @@ Fase 8 (cobro) ← Fase 6
 
 ## Modelo de datos (referencia)
 
-| Tabla | Fase |
-|-------|------|
-| `lotes` | 1 |
-| `medidores`, `lotes_medidores` | 2 |
+| Tabla                                          | Fase |
+| ---------------------------------------------- | ---- |
+| `lotes`                                        | 1    |
+| `medidores`, `lotes_medidores`                 | 2    |
 | `solicitudes_servicio_agua`, `lotes_titulares` | 3, 7 |
-| `tarifas_agua`, `escalas_tarifa_agua` | 4 |
-| `mediciones_agua` | 5, 6 |
+| `tarifas_agua`, `escalas_tarifa_agua`          | 4    |
+| `mediciones_agua`                              | 5, 6 |
 
 ## Notas de diseño
 

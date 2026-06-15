@@ -110,12 +110,8 @@
           "name": "account_user_id_user_id_fk",
           "tableFrom": "account",
           "tableTo": "user",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -208,12 +204,8 @@
           "name": "session_user_id_user_id_fk",
           "tableFrom": "session",
           "tableTo": "user",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -223,9 +215,7 @@
         "session_token_unique": {
           "name": "session_token_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "token"
-          ]
+          "columns": ["token"]
         }
       },
       "policies": {},
@@ -314,9 +304,7 @@
         "user_email_unique": {
           "name": "user_email_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "email"
-          ]
+          "columns": ["email"]
         }
       },
       "policies": {},
@@ -426,12 +414,8 @@
           "name": "barrios_localidad_id_localidades_id_localidad_fk",
           "tableFrom": "barrios",
           "tableTo": "localidades",
-          "columnsFrom": [
-            "localidad_id"
-          ],
-          "columnsTo": [
-            "id_localidad"
-          ],
+          "columnsFrom": ["localidad_id"],
+          "columnsTo": ["id_localidad"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -441,10 +425,7 @@
         "uq_barrio_localidad": {
           "name": "uq_barrio_localidad",
           "nullsNotDistinct": false,
-          "columns": [
-            "nombre",
-            "localidad_id"
-          ]
+          "columns": ["nombre", "localidad_id"]
         }
       },
       "policies": {},
@@ -493,12 +474,8 @@
           "name": "calles_localidad_id_localidades_id_localidad_fk",
           "tableFrom": "calles",
           "tableTo": "localidades",
-          "columnsFrom": [
-            "localidad_id"
-          ],
-          "columnsTo": [
-            "id_localidad"
-          ],
+          "columnsFrom": ["localidad_id"],
+          "columnsTo": ["id_localidad"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -508,10 +485,7 @@
         "uq_calle_localidad": {
           "name": "uq_calle_localidad",
           "nullsNotDistinct": false,
-          "columns": [
-            "nombre_oficial",
-            "localidad_id"
-          ]
+          "columns": ["nombre_oficial", "localidad_id"]
         }
       },
       "policies": {},
@@ -548,9 +522,7 @@
         "condiciones_iva_descripcion_unique": {
           "name": "condiciones_iva_descripcion_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "descripcion"
-          ]
+          "columns": ["descripcion"]
         }
       },
       "policies": {},
@@ -683,12 +655,8 @@
           "name": "domicilios_calle_id_calles_id_calle_fk",
           "tableFrom": "domicilios",
           "tableTo": "calles",
-          "columnsFrom": [
-            "calle_id"
-          ],
-          "columnsTo": [
-            "id_calle"
-          ],
+          "columnsFrom": ["calle_id"],
+          "columnsTo": ["id_calle"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -696,12 +664,8 @@
           "name": "domicilios_localidad_id_localidades_id_localidad_fk",
           "tableFrom": "domicilios",
           "tableTo": "localidades",
-          "columnsFrom": [
-            "localidad_id"
-          ],
-          "columnsTo": [
-            "id_localidad"
-          ],
+          "columnsFrom": ["localidad_id"],
+          "columnsTo": ["id_localidad"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -709,12 +673,8 @@
           "name": "domicilios_barrio_id_barrios_id_barrio_fk",
           "tableFrom": "domicilios",
           "tableTo": "barrios",
-          "columnsFrom": [
-            "barrio_id"
-          ],
-          "columnsTo": [
-            "id_barrio"
-          ],
+          "columnsFrom": ["barrio_id"],
+          "columnsTo": ["id_barrio"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -765,12 +725,8 @@
           "name": "localidades_provincia_id_provincias_id_provincia_fk",
           "tableFrom": "localidades",
           "tableTo": "provincias",
-          "columnsFrom": [
-            "provincia_id"
-          ],
-          "columnsTo": [
-            "id_provincia"
-          ],
+          "columnsFrom": ["provincia_id"],
+          "columnsTo": ["id_provincia"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -780,10 +736,7 @@
         "uq_localidad_provincia": {
           "name": "uq_localidad_provincia",
           "nullsNotDistinct": false,
-          "columns": [
-            "nombre",
-            "provincia_id"
-          ]
+          "columns": ["nombre", "provincia_id"]
         }
       },
       "policies": {},
@@ -826,9 +779,7 @@
         "paises_nombre_unique": {
           "name": "paises_nombre_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "nombre"
-          ]
+          "columns": ["nombre"]
         }
       },
       "policies": {},
@@ -1025,12 +976,8 @@
           "name": "personas_condicion_iva_id_condiciones_iva_id_condicion_iva_fk",
           "tableFrom": "personas",
           "tableTo": "condiciones_iva",
-          "columnsFrom": [
-            "condicion_iva_id"
-          ],
-          "columnsTo": [
-            "id_condicion_iva"
-          ],
+          "columnsFrom": ["condicion_iva_id"],
+          "columnsTo": ["id_condicion_iva"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -1038,12 +985,8 @@
           "name": "personas_tipo_documento_id_tipos_documento_id_tipo_documento_fk",
           "tableFrom": "personas",
           "tableTo": "tipos_documento",
-          "columnsFrom": [
-            "tipo_documento_id"
-          ],
-          "columnsTo": [
-            "id_tipo_documento"
-          ],
+          "columnsFrom": ["tipo_documento_id"],
+          "columnsTo": ["id_tipo_documento"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1053,17 +996,12 @@
         "personas_cuit_cuil_unique": {
           "name": "personas_cuit_cuil_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "cuit_cuil"
-          ]
+          "columns": ["cuit_cuil"]
         },
         "uq_documento_tipo": {
           "name": "uq_documento_tipo",
           "nullsNotDistinct": false,
-          "columns": [
-            "tipo_documento_id",
-            "numero_documento"
-          ]
+          "columns": ["tipo_documento_id", "numero_documento"]
         }
       },
       "policies": {},
@@ -1168,12 +1106,8 @@
           "name": "personas_contactos_persona_id_personas_id_persona_fk",
           "tableFrom": "personas_contactos",
           "tableTo": "personas",
-          "columnsFrom": [
-            "persona_id"
-          ],
-          "columnsTo": [
-            "id_persona"
-          ],
+          "columnsFrom": ["persona_id"],
+          "columnsTo": ["id_persona"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1181,12 +1115,8 @@
           "name": "personas_contactos_tipo_contacto_id_tipos_contacto_id_tipo_contacto_fk",
           "tableFrom": "personas_contactos",
           "tableTo": "tipos_contacto",
-          "columnsFrom": [
-            "tipo_contacto_id"
-          ],
-          "columnsTo": [
-            "id_tipo_contacto"
-          ],
+          "columnsFrom": ["tipo_contacto_id"],
+          "columnsTo": ["id_tipo_contacto"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1239,12 +1169,8 @@
           "name": "personas_domicilios_persona_id_personas_id_persona_fk",
           "tableFrom": "personas_domicilios",
           "tableTo": "personas",
-          "columnsFrom": [
-            "persona_id"
-          ],
-          "columnsTo": [
-            "id_persona"
-          ],
+          "columnsFrom": ["persona_id"],
+          "columnsTo": ["id_persona"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1252,12 +1178,8 @@
           "name": "personas_domicilios_domicilio_id_domicilios_id_domicilio_fk",
           "tableFrom": "personas_domicilios",
           "tableTo": "domicilios",
-          "columnsFrom": [
-            "domicilio_id"
-          ],
-          "columnsTo": [
-            "id_domicilio"
-          ],
+          "columnsFrom": ["domicilio_id"],
+          "columnsTo": ["id_domicilio"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -1265,11 +1187,7 @@
       "compositePrimaryKeys": {
         "personas_domicilios_persona_id_domicilio_id_tipo_domicilio_pk": {
           "name": "personas_domicilios_persona_id_domicilio_id_tipo_domicilio_pk",
-          "columns": [
-            "persona_id",
-            "domicilio_id",
-            "tipo_domicilio"
-          ]
+          "columns": ["persona_id", "domicilio_id", "tipo_domicilio"]
         }
       },
       "uniqueConstraints": {},
@@ -1317,12 +1235,8 @@
           "name": "provincias_pais_id_paises_id_pais_fk",
           "tableFrom": "provincias",
           "tableTo": "paises",
-          "columnsFrom": [
-            "pais_id"
-          ],
-          "columnsTo": [
-            "id_pais"
-          ],
+          "columnsFrom": ["pais_id"],
+          "columnsTo": ["id_pais"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -1332,10 +1246,7 @@
         "uq_provincia_pais": {
           "name": "uq_provincia_pais",
           "nullsNotDistinct": false,
-          "columns": [
-            "nombre",
-            "pais_id"
-          ]
+          "columns": ["nombre", "pais_id"]
         }
       },
       "policies": {},
@@ -1373,9 +1284,7 @@
         "tipos_contacto_nombre_unique": {
           "name": "tipos_contacto_nombre_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "nombre"
-          ]
+          "columns": ["nombre"]
         }
       },
       "policies": {},
@@ -1413,9 +1322,7 @@
         "tipos_documento_descripcion_unique": {
           "name": "tipos_documento_descripcion_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "descripcion"
-          ]
+          "columns": ["descripcion"]
         }
       },
       "policies": {},
@@ -1470,12 +1377,8 @@
           "name": "ajustes_usuario_solicita_id_user_id_fk",
           "tableFrom": "ajustes",
           "tableTo": "user",
-          "columnsFrom": [
-            "usuario_solicita_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["usuario_solicita_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -1483,12 +1386,8 @@
           "name": "ajustes_usuario_autoriza_id_user_id_fk",
           "tableFrom": "ajustes",
           "tableTo": "user",
-          "columnsFrom": [
-            "usuario_autoriza_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["usuario_autoriza_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -1571,12 +1470,8 @@
           "name": "cajas_sesiones_caja_terminal_id_cajas_terminales_id_caja_terminal_fk",
           "tableFrom": "cajas_sesiones",
           "tableTo": "cajas_terminales",
-          "columnsFrom": [
-            "caja_terminal_id"
-          ],
-          "columnsTo": [
-            "id_caja_terminal"
-          ],
+          "columnsFrom": ["caja_terminal_id"],
+          "columnsTo": ["id_caja_terminal"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -1584,12 +1479,8 @@
           "name": "cajas_sesiones_usuario_id_user_id_fk",
           "tableFrom": "cajas_sesiones",
           "tableTo": "user",
-          "columnsFrom": [
-            "usuario_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["usuario_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -1649,9 +1540,7 @@
         "cajas_terminales_codigo_unique": {
           "name": "cajas_terminales_codigo_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "codigo"
-          ]
+          "columns": ["codigo"]
         }
       },
       "policies": {},
@@ -1693,12 +1582,8 @@
           "name": "comprobante_detalles_comprobante_id_comprobantes_id_comprobante_fk",
           "tableFrom": "comprobante_detalles",
           "tableTo": "comprobantes",
-          "columnsFrom": [
-            "comprobante_id"
-          ],
-          "columnsTo": [
-            "id_comprobante"
-          ],
+          "columnsFrom": ["comprobante_id"],
+          "columnsTo": ["id_comprobante"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -1706,12 +1591,8 @@
           "name": "comprobante_detalles_concepto_id_conceptos_id_concepto_fk",
           "tableFrom": "comprobante_detalles",
           "tableTo": "conceptos",
-          "columnsFrom": [
-            "concepto_id"
-          ],
-          "columnsTo": [
-            "id_concepto"
-          ],
+          "columnsFrom": ["concepto_id"],
+          "columnsTo": ["id_concepto"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -1721,10 +1602,7 @@
         "uq_comprobante_concepto": {
           "name": "uq_comprobante_concepto",
           "nullsNotDistinct": false,
-          "columns": [
-            "comprobante_id",
-            "concepto_id"
-          ]
+          "columns": ["comprobante_id", "concepto_id"]
         }
       },
       "policies": {},
@@ -1880,12 +1758,8 @@
           "name": "comprobantes_cuenta_tributaria_id_cuentas_tributarias_id_cuenta_tributaria_fk",
           "tableFrom": "comprobantes",
           "tableTo": "cuentas_tributarias",
-          "columnsFrom": [
-            "cuenta_tributaria_id"
-          ],
-          "columnsTo": [
-            "id_cuenta_tributaria"
-          ],
+          "columnsFrom": ["cuenta_tributaria_id"],
+          "columnsTo": ["id_cuenta_tributaria"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -1893,12 +1767,8 @@
           "name": "comprobantes_plan_pago_id_origen_planes_pago_id_plan_pago_fk",
           "tableFrom": "comprobantes",
           "tableTo": "planes_pago",
-          "columnsFrom": [
-            "plan_pago_id_origen"
-          ],
-          "columnsTo": [
-            "id_plan_pago"
-          ],
+          "columnsFrom": ["plan_pago_id_origen"],
+          "columnsTo": ["id_plan_pago"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -1985,12 +1855,8 @@
           "name": "conceptos_tributo_id_tributos_id_tributo_fk",
           "tableFrom": "conceptos",
           "tableTo": "tributos",
-          "columnsFrom": [
-            "tributo_id"
-          ],
-          "columnsTo": [
-            "id_tributo"
-          ],
+          "columnsFrom": ["tributo_id"],
+          "columnsTo": ["id_tributo"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -2109,12 +1975,8 @@
           "name": "cuenta_corriente_movimientos_comprobante_id_comprobantes_id_comprobante_fk",
           "tableFrom": "cuenta_corriente_movimientos",
           "tableTo": "comprobantes",
-          "columnsFrom": [
-            "comprobante_id"
-          ],
-          "columnsTo": [
-            "id_comprobante"
-          ],
+          "columnsFrom": ["comprobante_id"],
+          "columnsTo": ["id_comprobante"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -2122,12 +1984,8 @@
           "name": "cuenta_corriente_movimientos_concepto_id_conceptos_id_concepto_fk",
           "tableFrom": "cuenta_corriente_movimientos",
           "tableTo": "conceptos",
-          "columnsFrom": [
-            "concepto_id"
-          ],
-          "columnsTo": [
-            "id_concepto"
-          ],
+          "columnsFrom": ["concepto_id"],
+          "columnsTo": ["id_concepto"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -2135,12 +1993,8 @@
           "name": "cuenta_corriente_movimientos_pago_id_pagos_id_pago_fk",
           "tableFrom": "cuenta_corriente_movimientos",
           "tableTo": "pagos",
-          "columnsFrom": [
-            "pago_id"
-          ],
-          "columnsTo": [
-            "id_pago"
-          ],
+          "columnsFrom": ["pago_id"],
+          "columnsTo": ["id_pago"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2148,12 +2002,8 @@
           "name": "cuenta_corriente_movimientos_ajuste_id_ajustes_id_ajuste_fk",
           "tableFrom": "cuenta_corriente_movimientos",
           "tableTo": "ajustes",
-          "columnsFrom": [
-            "ajuste_id"
-          ],
-          "columnsTo": [
-            "id_ajuste"
-          ],
+          "columnsFrom": ["ajuste_id"],
+          "columnsTo": ["id_ajuste"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2161,12 +2011,8 @@
           "name": "cuenta_corriente_movimientos_plan_pago_id_planes_pago_id_plan_pago_fk",
           "tableFrom": "cuenta_corriente_movimientos",
           "tableTo": "planes_pago",
-          "columnsFrom": [
-            "plan_pago_id"
-          ],
-          "columnsTo": [
-            "id_plan_pago"
-          ],
+          "columnsFrom": ["plan_pago_id"],
+          "columnsTo": ["id_plan_pago"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -2174,12 +2020,8 @@
           "name": "cuenta_corriente_movimientos_usuario_operador_id_user_id_fk",
           "tableFrom": "cuenta_corriente_movimientos",
           "tableTo": "user",
-          "columnsFrom": [
-            "usuario_operador_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["usuario_operador_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -2262,12 +2104,8 @@
           "name": "cuentas_tributarias_persona_id_personas_id_persona_fk",
           "tableFrom": "cuentas_tributarias",
           "tableTo": "personas",
-          "columnsFrom": [
-            "persona_id"
-          ],
-          "columnsTo": [
-            "id_persona"
-          ],
+          "columnsFrom": ["persona_id"],
+          "columnsTo": ["id_persona"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -2275,12 +2113,8 @@
           "name": "cuentas_tributarias_tributo_id_tributos_id_tributo_fk",
           "tableFrom": "cuentas_tributarias",
           "tableTo": "tributos",
-          "columnsFrom": [
-            "tributo_id"
-          ],
-          "columnsTo": [
-            "id_tributo"
-          ],
+          "columnsFrom": ["tributo_id"],
+          "columnsTo": ["id_tributo"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -2288,12 +2122,8 @@
           "name": "cuentas_tributarias_domicilio_postal_id_domicilios_id_domicilio_fk",
           "tableFrom": "cuentas_tributarias",
           "tableTo": "domicilios",
-          "columnsFrom": [
-            "domicilio_postal_id"
-          ],
-          "columnsTo": [
-            "id_domicilio"
-          ],
+          "columnsFrom": ["domicilio_postal_id"],
+          "columnsTo": ["id_domicilio"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -2303,10 +2133,7 @@
         "uq_cuenta_tributaria": {
           "name": "uq_cuenta_tributaria",
           "nullsNotDistinct": false,
-          "columns": [
-            "tributo_id",
-            "identificador_padron"
-          ]
+          "columns": ["tributo_id", "identificador_padron"]
         }
       },
       "policies": {},
@@ -2356,9 +2183,7 @@
         "medios_pago_nombre_unique": {
           "name": "medios_pago_nombre_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "nombre"
-          ]
+          "columns": ["nombre"]
         }
       },
       "policies": {},
@@ -2418,12 +2243,8 @@
           "name": "pago_detalles_pago_id_pagos_id_pago_fk",
           "tableFrom": "pago_detalles",
           "tableTo": "pagos",
-          "columnsFrom": [
-            "pago_id"
-          ],
-          "columnsTo": [
-            "id_pago"
-          ],
+          "columnsFrom": ["pago_id"],
+          "columnsTo": ["id_pago"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         },
@@ -2431,12 +2252,8 @@
           "name": "pago_detalles_medio_pago_id_medios_pago_id_medio_pago_fk",
           "tableFrom": "pago_detalles",
           "tableTo": "medios_pago",
-          "columnsFrom": [
-            "medio_pago_id"
-          ],
-          "columnsTo": [
-            "id_medio_pago"
-          ],
+          "columnsFrom": ["medio_pago_id"],
+          "columnsTo": ["id_medio_pago"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -2550,12 +2367,8 @@
           "name": "pagos_caja_sesion_id_cajas_sesiones_id_caja_sesion_fk",
           "tableFrom": "pagos",
           "tableTo": "cajas_sesiones",
-          "columnsFrom": [
-            "caja_sesion_id"
-          ],
-          "columnsTo": [
-            "id_caja_sesion"
-          ],
+          "columnsFrom": ["caja_sesion_id"],
+          "columnsTo": ["id_caja_sesion"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -2563,12 +2376,8 @@
           "name": "pagos_usuario_anulacion_id_user_id_fk",
           "tableFrom": "pagos",
           "tableTo": "user",
-          "columnsFrom": [
-            "usuario_anulacion_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["usuario_anulacion_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -2611,12 +2420,8 @@
           "name": "plan_pago_deudas_consolidadas_plan_pago_id_planes_pago_id_plan_pago_fk",
           "tableFrom": "plan_pago_deudas_consolidadas",
           "tableTo": "planes_pago",
-          "columnsFrom": [
-            "plan_pago_id"
-          ],
-          "columnsTo": [
-            "id_plan_pago"
-          ],
+          "columnsFrom": ["plan_pago_id"],
+          "columnsTo": ["id_plan_pago"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -2624,12 +2429,8 @@
           "name": "plan_pago_deudas_consolidadas_comprobante_id_comprobantes_id_comprobante_fk",
           "tableFrom": "plan_pago_deudas_consolidadas",
           "tableTo": "comprobantes",
-          "columnsFrom": [
-            "comprobante_id"
-          ],
-          "columnsTo": [
-            "id_comprobante"
-          ],
+          "columnsFrom": ["comprobante_id"],
+          "columnsTo": ["id_comprobante"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -2637,10 +2438,7 @@
       "compositePrimaryKeys": {
         "plan_pago_deudas_consolidadas_plan_pago_id_comprobante_id_pk": {
           "name": "plan_pago_deudas_consolidadas_plan_pago_id_comprobante_id_pk",
-          "columns": [
-            "plan_pago_id",
-            "comprobante_id"
-          ]
+          "columns": ["plan_pago_id", "comprobante_id"]
         }
       },
       "uniqueConstraints": {},
@@ -2738,12 +2536,8 @@
           "name": "planes_pago_cuenta_tributaria_id_cuentas_tributarias_id_cuenta_tributaria_fk",
           "tableFrom": "planes_pago",
           "tableTo": "cuentas_tributarias",
-          "columnsFrom": [
-            "cuenta_tributaria_id"
-          ],
-          "columnsTo": [
-            "id_cuenta_tributaria"
-          ],
+          "columnsFrom": ["cuenta_tributaria_id"],
+          "columnsTo": ["id_cuenta_tributaria"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -2821,9 +2615,7 @@
         "tributos_nombre_unique": {
           "name": "tributos_nombre_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "nombre"
-          ]
+          "columns": ["nombre"]
         }
       },
       "policies": {},
@@ -2871,12 +2663,8 @@
           "name": "escalas_tarifa_agua_tarifa_id_tarifas_agua_id_tarifa_fk",
           "tableFrom": "escalas_tarifa_agua",
           "tableTo": "tarifas_agua",
-          "columnsFrom": [
-            "tarifa_id"
-          ],
-          "columnsTo": [
-            "id_tarifa"
-          ],
+          "columnsFrom": ["tarifa_id"],
+          "columnsTo": ["id_tarifa"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -2886,10 +2674,7 @@
         "uq_escala_tarifa_rango": {
           "name": "uq_escala_tarifa_rango",
           "nullsNotDistinct": false,
-          "columns": [
-            "tarifa_id",
-            "desde"
-          ]
+          "columns": ["tarifa_id", "desde"]
         }
       },
       "policies": {},
@@ -3011,12 +2796,8 @@
           "name": "lotes_domicilio_id_domicilios_id_domicilio_fk",
           "tableFrom": "lotes",
           "tableTo": "domicilios",
-          "columnsFrom": [
-            "domicilio_id"
-          ],
-          "columnsTo": [
-            "id_domicilio"
-          ],
+          "columnsFrom": ["domicilio_id"],
+          "columnsTo": ["id_domicilio"],
           "onDelete": "set null",
           "onUpdate": "no action"
         },
@@ -3024,12 +2805,8 @@
           "name": "lotes_barrio_id_barrios_id_barrio_fk",
           "tableFrom": "lotes",
           "tableTo": "barrios",
-          "columnsFrom": [
-            "barrio_id"
-          ],
-          "columnsTo": [
-            "id_barrio"
-          ],
+          "columnsFrom": ["barrio_id"],
+          "columnsTo": ["id_barrio"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -3039,9 +2816,7 @@
         "lotes_codigo_unique": {
           "name": "lotes_codigo_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "codigo"
-          ]
+          "columns": ["codigo"]
         }
       },
       "policies": {},
@@ -3152,12 +2927,8 @@
           "name": "lotes_medidores_lote_id_lotes_id_lote_fk",
           "tableFrom": "lotes_medidores",
           "tableTo": "lotes",
-          "columnsFrom": [
-            "lote_id"
-          ],
-          "columnsTo": [
-            "id_lote"
-          ],
+          "columnsFrom": ["lote_id"],
+          "columnsTo": ["id_lote"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -3165,12 +2936,8 @@
           "name": "lotes_medidores_medidor_id_medidores_id_medidor_fk",
           "tableFrom": "lotes_medidores",
           "tableTo": "medidores",
-          "columnsFrom": [
-            "medidor_id"
-          ],
-          "columnsTo": [
-            "id_medidor"
-          ],
+          "columnsFrom": ["medidor_id"],
+          "columnsTo": ["id_medidor"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -3271,12 +3038,8 @@
           "name": "lotes_titulares_lote_id_lotes_id_lote_fk",
           "tableFrom": "lotes_titulares",
           "tableTo": "lotes",
-          "columnsFrom": [
-            "lote_id"
-          ],
-          "columnsTo": [
-            "id_lote"
-          ],
+          "columnsFrom": ["lote_id"],
+          "columnsTo": ["id_lote"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -3284,12 +3047,8 @@
           "name": "lotes_titulares_persona_id_personas_id_persona_fk",
           "tableFrom": "lotes_titulares",
           "tableTo": "personas",
-          "columnsFrom": [
-            "persona_id"
-          ],
-          "columnsTo": [
-            "id_persona"
-          ],
+          "columnsFrom": ["persona_id"],
+          "columnsTo": ["id_persona"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -3297,12 +3056,8 @@
           "name": "lotes_titulares_cuenta_tributaria_id_cuentas_tributarias_id_cuenta_tributaria_fk",
           "tableFrom": "lotes_titulares",
           "tableTo": "cuentas_tributarias",
-          "columnsFrom": [
-            "cuenta_tributaria_id"
-          ],
-          "columnsTo": [
-            "id_cuenta_tributaria"
-          ],
+          "columnsFrom": ["cuenta_tributaria_id"],
+          "columnsTo": ["id_cuenta_tributaria"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }
@@ -3448,12 +3203,8 @@
           "name": "mediciones_agua_lote_medidor_id_lotes_medidores_id_lote_medidor_fk",
           "tableFrom": "mediciones_agua",
           "tableTo": "lotes_medidores",
-          "columnsFrom": [
-            "lote_medidor_id"
-          ],
-          "columnsTo": [
-            "id_lote_medidor"
-          ],
+          "columnsFrom": ["lote_medidor_id"],
+          "columnsTo": ["id_lote_medidor"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -3461,12 +3212,8 @@
           "name": "mediciones_agua_usuario_id_user_id_fk",
           "tableFrom": "mediciones_agua",
           "tableTo": "user",
-          "columnsFrom": [
-            "usuario_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["usuario_id"],
+          "columnsTo": ["id"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -3474,12 +3221,8 @@
           "name": "mediciones_agua_comprobante_id_comprobantes_id_comprobante_fk",
           "tableFrom": "mediciones_agua",
           "tableTo": "comprobantes",
-          "columnsFrom": [
-            "comprobante_id"
-          ],
-          "columnsTo": [
-            "id_comprobante"
-          ],
+          "columnsFrom": ["comprobante_id"],
+          "columnsTo": ["id_comprobante"],
           "onDelete": "set null",
           "onUpdate": "no action"
         }
@@ -3489,11 +3232,7 @@
         "uq_medicion_periodo": {
           "name": "uq_medicion_periodo",
           "nullsNotDistinct": false,
-          "columns": [
-            "lote_medidor_id",
-            "periodo_anio",
-            "periodo_cuota"
-          ]
+          "columns": ["lote_medidor_id", "periodo_anio", "periodo_cuota"]
         }
       },
       "policies": {},
@@ -3583,9 +3322,7 @@
         "medidores_numero_serie_unique": {
           "name": "medidores_numero_serie_unique",
           "nullsNotDistinct": false,
-          "columns": [
-            "numero_serie"
-          ]
+          "columns": ["numero_serie"]
         }
       },
       "policies": {},
@@ -3693,12 +3430,8 @@
           "name": "solicitudes_servicio_agua_lote_id_lotes_id_lote_fk",
           "tableFrom": "solicitudes_servicio_agua",
           "tableTo": "lotes",
-          "columnsFrom": [
-            "lote_id"
-          ],
-          "columnsTo": [
-            "id_lote"
-          ],
+          "columnsFrom": ["lote_id"],
+          "columnsTo": ["id_lote"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -3706,12 +3439,8 @@
           "name": "solicitudes_servicio_agua_persona_solicitante_id_personas_id_persona_fk",
           "tableFrom": "solicitudes_servicio_agua",
           "tableTo": "personas",
-          "columnsFrom": [
-            "persona_solicitante_id"
-          ],
-          "columnsTo": [
-            "id_persona"
-          ],
+          "columnsFrom": ["persona_solicitante_id"],
+          "columnsTo": ["id_persona"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -3719,12 +3448,8 @@
           "name": "solicitudes_servicio_agua_persona_titular_id_personas_id_persona_fk",
           "tableFrom": "solicitudes_servicio_agua",
           "tableTo": "personas",
-          "columnsFrom": [
-            "persona_titular_id"
-          ],
-          "columnsTo": [
-            "id_persona"
-          ],
+          "columnsFrom": ["persona_titular_id"],
+          "columnsTo": ["id_persona"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         },
@@ -3732,12 +3457,8 @@
           "name": "solicitudes_servicio_agua_cuenta_tributaria_id_cuentas_tributarias_id_cuenta_tributaria_fk",
           "tableFrom": "solicitudes_servicio_agua",
           "tableTo": "cuentas_tributarias",
-          "columnsFrom": [
-            "cuenta_tributaria_id"
-          ],
-          "columnsTo": [
-            "id_cuenta_tributaria"
-          ],
+          "columnsFrom": ["cuenta_tributaria_id"],
+          "columnsTo": ["id_cuenta_tributaria"],
           "onDelete": "restrict",
           "onUpdate": "no action"
         }

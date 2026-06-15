@@ -16,10 +16,12 @@ import { Route as AppIndexRouteImport } from './routes/app/index'
 import { Route as AppUsuariosRouteRouteImport } from './routes/app/usuarios/route'
 import { Route as AppTributosRouteRouteImport } from './routes/app/tributos/route'
 import { Route as AppPersonasRouteRouteImport } from './routes/app/personas/route'
+import { Route as AppLotesRouteRouteImport } from './routes/app/lotes/route'
 import { Route as AppComprobantesRouteRouteImport } from './routes/app/comprobantes/route'
 import { Route as AppUsuariosIndexRouteImport } from './routes/app/usuarios/index'
 import { Route as AppTributosIndexRouteImport } from './routes/app/tributos/index'
 import { Route as AppPersonasIndexRouteImport } from './routes/app/personas/index'
+import { Route as AppLotesIndexRouteImport } from './routes/app/lotes/index'
 import { Route as AppComprobantesIndexRouteImport } from './routes/app/comprobantes/index'
 import { Route as AppUsuariosNuevoRouteImport } from './routes/app/usuarios/nuevo'
 import { Route as AppUsuariosUserIdRouteImport } from './routes/app/usuarios/$userId'
@@ -27,6 +29,8 @@ import { Route as AppTributosNuevoRouteImport } from './routes/app/tributos/nuev
 import { Route as AppTributosTributoIdRouteImport } from './routes/app/tributos/$tributoId'
 import { Route as AppPersonasNuevoRouteImport } from './routes/app/personas/nuevo'
 import { Route as AppPersonasPersonaIdRouteImport } from './routes/app/personas/$personaId'
+import { Route as AppLotesNuevoRouteImport } from './routes/app/lotes/nuevo'
+import { Route as AppLotesLoteIdRouteImport } from './routes/app/lotes/$loteId'
 import { Route as AppComprobantesNuevoRouteImport } from './routes/app/comprobantes/nuevo'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
@@ -65,6 +69,11 @@ const AppPersonasRouteRoute = AppPersonasRouteRouteImport.update({
   path: '/personas',
   getParentRoute: () => AppRoute,
 } as any)
+const AppLotesRouteRoute = AppLotesRouteRouteImport.update({
+  id: '/lotes',
+  path: '/lotes',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppComprobantesRouteRoute = AppComprobantesRouteRouteImport.update({
   id: '/comprobantes',
   path: '/comprobantes',
@@ -84,6 +93,11 @@ const AppPersonasIndexRoute = AppPersonasIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AppPersonasRouteRoute,
+} as any)
+const AppLotesIndexRoute = AppLotesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppLotesRouteRoute,
 } as any)
 const AppComprobantesIndexRoute = AppComprobantesIndexRouteImport.update({
   id: '/',
@@ -120,6 +134,16 @@ const AppPersonasPersonaIdRoute = AppPersonasPersonaIdRouteImport.update({
   path: '/$personaId',
   getParentRoute: () => AppPersonasRouteRoute,
 } as any)
+const AppLotesNuevoRoute = AppLotesNuevoRouteImport.update({
+  id: '/nuevo',
+  path: '/nuevo',
+  getParentRoute: () => AppLotesRouteRoute,
+} as any)
+const AppLotesLoteIdRoute = AppLotesLoteIdRouteImport.update({
+  id: '/$loteId',
+  path: '/$loteId',
+  getParentRoute: () => AppLotesRouteRoute,
+} as any)
 const AppComprobantesNuevoRoute = AppComprobantesNuevoRouteImport.update({
   id: '/nuevo',
   path: '/nuevo',
@@ -136,12 +160,15 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
   '/app/comprobantes': typeof AppComprobantesRouteRouteWithChildren
+  '/app/lotes': typeof AppLotesRouteRouteWithChildren
   '/app/personas': typeof AppPersonasRouteRouteWithChildren
   '/app/tributos': typeof AppTributosRouteRouteWithChildren
   '/app/usuarios': typeof AppUsuariosRouteRouteWithChildren
   '/app/': typeof AppIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/app/comprobantes/nuevo': typeof AppComprobantesNuevoRoute
+  '/app/lotes/$loteId': typeof AppLotesLoteIdRoute
+  '/app/lotes/nuevo': typeof AppLotesNuevoRoute
   '/app/personas/$personaId': typeof AppPersonasPersonaIdRoute
   '/app/personas/nuevo': typeof AppPersonasNuevoRoute
   '/app/tributos/$tributoId': typeof AppTributosTributoIdRoute
@@ -149,6 +176,7 @@ export interface FileRoutesByFullPath {
   '/app/usuarios/$userId': typeof AppUsuariosUserIdRoute
   '/app/usuarios/nuevo': typeof AppUsuariosNuevoRoute
   '/app/comprobantes/': typeof AppComprobantesIndexRoute
+  '/app/lotes/': typeof AppLotesIndexRoute
   '/app/personas/': typeof AppPersonasIndexRoute
   '/app/tributos/': typeof AppTributosIndexRoute
   '/app/usuarios/': typeof AppUsuariosIndexRoute
@@ -159,6 +187,8 @@ export interface FileRoutesByTo {
   '/app': typeof AppIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/app/comprobantes/nuevo': typeof AppComprobantesNuevoRoute
+  '/app/lotes/$loteId': typeof AppLotesLoteIdRoute
+  '/app/lotes/nuevo': typeof AppLotesNuevoRoute
   '/app/personas/$personaId': typeof AppPersonasPersonaIdRoute
   '/app/personas/nuevo': typeof AppPersonasNuevoRoute
   '/app/tributos/$tributoId': typeof AppTributosTributoIdRoute
@@ -166,6 +196,7 @@ export interface FileRoutesByTo {
   '/app/usuarios/$userId': typeof AppUsuariosUserIdRoute
   '/app/usuarios/nuevo': typeof AppUsuariosNuevoRoute
   '/app/comprobantes': typeof AppComprobantesIndexRoute
+  '/app/lotes': typeof AppLotesIndexRoute
   '/app/personas': typeof AppPersonasIndexRoute
   '/app/tributos': typeof AppTributosIndexRoute
   '/app/usuarios': typeof AppUsuariosIndexRoute
@@ -176,12 +207,15 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
   '/app/comprobantes': typeof AppComprobantesRouteRouteWithChildren
+  '/app/lotes': typeof AppLotesRouteRouteWithChildren
   '/app/personas': typeof AppPersonasRouteRouteWithChildren
   '/app/tributos': typeof AppTributosRouteRouteWithChildren
   '/app/usuarios': typeof AppUsuariosRouteRouteWithChildren
   '/app/': typeof AppIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/app/comprobantes/nuevo': typeof AppComprobantesNuevoRoute
+  '/app/lotes/$loteId': typeof AppLotesLoteIdRoute
+  '/app/lotes/nuevo': typeof AppLotesNuevoRoute
   '/app/personas/$personaId': typeof AppPersonasPersonaIdRoute
   '/app/personas/nuevo': typeof AppPersonasNuevoRoute
   '/app/tributos/$tributoId': typeof AppTributosTributoIdRoute
@@ -189,6 +223,7 @@ export interface FileRoutesById {
   '/app/usuarios/$userId': typeof AppUsuariosUserIdRoute
   '/app/usuarios/nuevo': typeof AppUsuariosNuevoRoute
   '/app/comprobantes/': typeof AppComprobantesIndexRoute
+  '/app/lotes/': typeof AppLotesIndexRoute
   '/app/personas/': typeof AppPersonasIndexRoute
   '/app/tributos/': typeof AppTributosIndexRoute
   '/app/usuarios/': typeof AppUsuariosIndexRoute
@@ -200,12 +235,15 @@ export interface FileRouteTypes {
     | '/app'
     | '/login'
     | '/app/comprobantes'
+    | '/app/lotes'
     | '/app/personas'
     | '/app/tributos'
     | '/app/usuarios'
     | '/app/'
     | '/api/auth/$'
     | '/app/comprobantes/nuevo'
+    | '/app/lotes/$loteId'
+    | '/app/lotes/nuevo'
     | '/app/personas/$personaId'
     | '/app/personas/nuevo'
     | '/app/tributos/$tributoId'
@@ -213,6 +251,7 @@ export interface FileRouteTypes {
     | '/app/usuarios/$userId'
     | '/app/usuarios/nuevo'
     | '/app/comprobantes/'
+    | '/app/lotes/'
     | '/app/personas/'
     | '/app/tributos/'
     | '/app/usuarios/'
@@ -223,6 +262,8 @@ export interface FileRouteTypes {
     | '/app'
     | '/api/auth/$'
     | '/app/comprobantes/nuevo'
+    | '/app/lotes/$loteId'
+    | '/app/lotes/nuevo'
     | '/app/personas/$personaId'
     | '/app/personas/nuevo'
     | '/app/tributos/$tributoId'
@@ -230,6 +271,7 @@ export interface FileRouteTypes {
     | '/app/usuarios/$userId'
     | '/app/usuarios/nuevo'
     | '/app/comprobantes'
+    | '/app/lotes'
     | '/app/personas'
     | '/app/tributos'
     | '/app/usuarios'
@@ -239,12 +281,15 @@ export interface FileRouteTypes {
     | '/app'
     | '/login'
     | '/app/comprobantes'
+    | '/app/lotes'
     | '/app/personas'
     | '/app/tributos'
     | '/app/usuarios'
     | '/app/'
     | '/api/auth/$'
     | '/app/comprobantes/nuevo'
+    | '/app/lotes/$loteId'
+    | '/app/lotes/nuevo'
     | '/app/personas/$personaId'
     | '/app/personas/nuevo'
     | '/app/tributos/$tributoId'
@@ -252,6 +297,7 @@ export interface FileRouteTypes {
     | '/app/usuarios/$userId'
     | '/app/usuarios/nuevo'
     | '/app/comprobantes/'
+    | '/app/lotes/'
     | '/app/personas/'
     | '/app/tributos/'
     | '/app/usuarios/'
@@ -315,6 +361,13 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof AppPersonasRouteRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/lotes': {
+      id: '/app/lotes'
+      path: '/lotes'
+      fullPath: '/app/lotes'
+      preLoaderRoute: typeof AppLotesRouteRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/comprobantes': {
       id: '/app/comprobantes'
       path: '/comprobantes'
@@ -342,6 +395,13 @@ declare module '@tanstack/solid-router' {
       fullPath: '/app/personas/'
       preLoaderRoute: typeof AppPersonasIndexRouteImport
       parentRoute: typeof AppPersonasRouteRoute
+    }
+    '/app/lotes/': {
+      id: '/app/lotes/'
+      path: '/'
+      fullPath: '/app/lotes/'
+      preLoaderRoute: typeof AppLotesIndexRouteImport
+      parentRoute: typeof AppLotesRouteRoute
     }
     '/app/comprobantes/': {
       id: '/app/comprobantes/'
@@ -392,6 +452,20 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof AppPersonasPersonaIdRouteImport
       parentRoute: typeof AppPersonasRouteRoute
     }
+    '/app/lotes/nuevo': {
+      id: '/app/lotes/nuevo'
+      path: '/nuevo'
+      fullPath: '/app/lotes/nuevo'
+      preLoaderRoute: typeof AppLotesNuevoRouteImport
+      parentRoute: typeof AppLotesRouteRoute
+    }
+    '/app/lotes/$loteId': {
+      id: '/app/lotes/$loteId'
+      path: '/$loteId'
+      fullPath: '/app/lotes/$loteId'
+      preLoaderRoute: typeof AppLotesLoteIdRouteImport
+      parentRoute: typeof AppLotesRouteRoute
+    }
     '/app/comprobantes/nuevo': {
       id: '/app/comprobantes/nuevo'
       path: '/nuevo'
@@ -421,6 +495,22 @@ const AppComprobantesRouteRouteChildren: AppComprobantesRouteRouteChildren = {
 
 const AppComprobantesRouteRouteWithChildren =
   AppComprobantesRouteRoute._addFileChildren(AppComprobantesRouteRouteChildren)
+
+interface AppLotesRouteRouteChildren {
+  AppLotesLoteIdRoute: typeof AppLotesLoteIdRoute
+  AppLotesNuevoRoute: typeof AppLotesNuevoRoute
+  AppLotesIndexRoute: typeof AppLotesIndexRoute
+}
+
+const AppLotesRouteRouteChildren: AppLotesRouteRouteChildren = {
+  AppLotesLoteIdRoute: AppLotesLoteIdRoute,
+  AppLotesNuevoRoute: AppLotesNuevoRoute,
+  AppLotesIndexRoute: AppLotesIndexRoute,
+}
+
+const AppLotesRouteRouteWithChildren = AppLotesRouteRoute._addFileChildren(
+  AppLotesRouteRouteChildren,
+)
 
 interface AppPersonasRouteRouteChildren {
   AppPersonasPersonaIdRoute: typeof AppPersonasPersonaIdRoute
@@ -469,6 +559,7 @@ const AppUsuariosRouteRouteWithChildren =
 
 interface AppRouteChildren {
   AppComprobantesRouteRoute: typeof AppComprobantesRouteRouteWithChildren
+  AppLotesRouteRoute: typeof AppLotesRouteRouteWithChildren
   AppPersonasRouteRoute: typeof AppPersonasRouteRouteWithChildren
   AppTributosRouteRoute: typeof AppTributosRouteRouteWithChildren
   AppUsuariosRouteRoute: typeof AppUsuariosRouteRouteWithChildren
@@ -477,6 +568,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppComprobantesRouteRoute: AppComprobantesRouteRouteWithChildren,
+  AppLotesRouteRoute: AppLotesRouteRouteWithChildren,
   AppPersonasRouteRoute: AppPersonasRouteRouteWithChildren,
   AppTributosRouteRoute: AppTributosRouteRouteWithChildren,
   AppUsuariosRouteRoute: AppUsuariosRouteRouteWithChildren,

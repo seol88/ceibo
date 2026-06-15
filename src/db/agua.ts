@@ -68,10 +68,7 @@ export const medidores = pgTable(
     creadoEn: timestamp("creado_en").defaultNow().notNull(),
   },
   (table) => [
-    check(
-      "chk_estado_medidor",
-      sql`${table.estado} IN ('INSTALADO', 'RETIRADO', 'EN_REPARACION')`,
-    ),
+    check("chk_estado_medidor", sql`${table.estado} IN ('INSTALADO', 'RETIRADO', 'EN_REPARACION')`),
   ],
 );
 
