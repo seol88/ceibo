@@ -11,7 +11,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "auth:create-admin": "bun scripts/create-admin.ts",
-    "db:seed-catalogos": "bun scripts/seed-catalogos.ts"
+    "db:seed-catalogos": "bun scripts/seed-catalogos.ts",
+    "db:seed-agua": "bun scripts/seed-agua.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.0",

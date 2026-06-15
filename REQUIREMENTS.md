@@ -1,107 +1,309 @@
 # Requerimientos - Facturación del servicio de agua
 
-## Panorama actual de la aplicación
+## Panorama actual
 
-La aplicación es un sistema de gestión tributaria/facturación construido con TanStack Start, SolidJS, Drizzle ORM y PostgreSQL. Los conceptos del dominio relevantes para este feature son:
+Sistema de gestión tributaria/facturación (TanStack Start, SolidJS, Drizzle, PostgreSQL). Conceptos reutilizados:
 
-- **Personas**: titulares físicos o jurídicos. Cada persona tiene documento, condición ante el IVA, domicilios y contactos.
-- **Domicilios**: dirección completa. Incluye campos `manzana` y `lote`, pero actualmente el lote es solo un texto dentro del domicilio, sin historial ni relaciones propias.
-- **Tributos / Conceptos**: definen los conceptos que se facturan (`DEBITO`/`CREDITO`).
-- **Cuentas tributarias**: vinculan una persona + un tributo + un `identificadorPadron`. Son la base sobre la que se emiten comprobantes.
-- **Comprobantes**: emisión periódica con período (año/cuota), vencimientos, detalles por concepto y movimiento automático en cuenta corriente.
-- **Cobros**: se realizan desde cajas/sesiones de pago. Un comprobante pendiente puede pagarse mediante el flujo de pagos existente.
+- **Personas** y **domicilios** — titulares y ubicación.
+- **Tributos / conceptos** — qué se factura (`DEBITO` / `CREDITO`).
+- **Cuentas tributarias** — persona + tributo + `identificadorPadron`.
+- **Comprobantes** — emisión periódica, detalle por concepto, cuenta corriente.
+- **Cajas / pagos** — cobro de comprobantes pendientes (sin cambios en este módulo).
 
-## Propuesta de entidades para el módulo de agua
+Referencia de esquema: `src/db/agua.ts`.
 
-Para soportar el flujo de solicitud, instalación, medición y facturación, se propone agregar las siguientes entidades:
+## Decisiones de alcance
 
-### 1. `lotes`
-Representa un lote como entidad propia del sistema, independiente del domicilio.
+| Tema | Decisión |
+|------|----------|
+| Lote | Tabla `lotes` propia |
+| Integración tributaria | Comprobante del tributo **Agua** |
+| Tarifa | Cargo fijo mensual (≥ 0) + variable (precio fijo o escala progresiva) |
+| Sin lectura | Consumo estimado/promedio ingresado manualmente |
+| Cambio de titular | Nuevo titular hereda deuda pendiente |
+| Medidores | N:N lote ↔ medidor con historial de vigencia |
+| Solicitante | Cualquier persona; solicitante ≠ titular |
+| Facturación | Masiva por período |
+| Medidor | Número de serie único; marca y modelo opcionales |
 
-- `idLote` (PK)
-- `codigo` / `numero` único
-- `domicilioId` (FK opcional a `domicilios`)
-- `barrioId`, `manzana`, `lote` (desnormalizado para búsqueda rápida)
-- `estado`: `ACTIVO` | `INACTIVO`
-- `observaciones`
+## Plan por fases
 
-### 2. `medidores`
-Representa el medidor físico de agua.
+Cada fase es entregable por sí sola. Las fases posteriores dependen de las anteriores indicadas.
 
-- `idMedidor` (PK)
-- `numeroSerie` único
-- `marca`, `modelo`, `diametro`
-- `fechaInstalacion`, `fechaRetiro`
-- `estado`: `INSTALADO` | `RETIRADO` | `EN_REPARACION`
+---
 
-### 3. `lotesMedidores`
-Relación N:N con vigencia entre lote y medidor. Permite mantener historial de cambios.
+### Fase 0 — Fundamentos de datos
 
-- `loteId` (FK)
-- `medidorId` (FK)
-- `fechaDesde`
-- `fechaHasta` (nullable mientras esté vigente)
+**Objetivo:** Tener el esquema en base de datos y el catálogo tributario mínimo para operar agua.
 
-### 4. `medicionAgua`
-Registra cada lectura mensual.
+**Entregables**
 
-- `idMedicion` (PK)
-- `loteMedidorId` (FK al medidor activo en el lote)
-- `periodoAnio`, `periodoCuota` (o `fechaLectura`)
-- `lecturaActual`
-- `lecturaAnterior`
-- `consumoCalculado`
-- `fechaToma`
-- `usuarioId` (quién cargó la lectura)
-- `observaciones`
-- `facturado`: boolean
+- [x] Migración Drizzle aplicada (tablas de `src/db/agua.ts`) — `drizzle/0004_dear_daredevil.sql`.
+- [x] Seed del tributo **Agua** con conceptos:
+  - Cargo fijo mensual.
+  - Consumo variable.
+  - Script: `bun run db:seed-agua`.
 
-### 5. `tarifasAgua`
-Define el precio del consumo. Puede ser tarifa simple o escalonada.
+**Criterios de aceptación**
 
-- `idTarifa` (PK)
-- `nombre`
-- `vigenciaDesde`, `vigenciaHasta`
-- `tipoTarifa`: `FIJA` | `ESCALONADA`
-- Relación con tabla de escalas si aplica.
+- `vp run db:migrate` corre sin errores en entorno local.
+- Existe tributo Agua activo con al menos dos conceptos débito configurados.
 
-### 6. `escalasTarifaAgua` (si se usa tarifa escalonada)
+**Dependencias:** ninguna.
 
-- `escalaId` (PK)
-- `tarifaId` (FK)
-- `desde`, `hasta`
-- `precioPorLitro` / `precioPorM3`
+---
 
-### 7. Integración con comprobantes
-La facturación de agua genera un comprobante en la cuenta tributaria del titular del servicio, usando un concepto del tributo "Agua".
+### Fase 1 — Gestión de lotes
 
-## Flujo funcional propuesto
+**Objetivo:** ABM de lotes como entidad operativa del servicio.
 
-### 1. Alta y gestión de lotes
-- Crear y editar lotes con código único, ubicación y estado.
-- Asociar un domicilio existente o crearlo desde el lote.
+**Entregables**
 
-### 2. Solicitud de servicio de agua
-- Una persona solicita el servicio para un lote.
-- Se registra: persona solicitante, lote, fecha de solicitud, tipo de solicitud (`NUEVA`, `RECONEXION`, etc.) y estado.
-- El sistema crea una cuenta tributaria del tributo "Agua" para esa persona, vinculada al lote.
+- [ ] Server functions: listar, crear, editar, buscar por código/ubicación.
+- [ ] UI: listado + formulario alta/edición.
+- [ ] Enlace opcional a domicilio existente.
+- [ ] Entrada en navegación (`/app/agua/lotes` o similar).
 
-### 3. Instalación de medidor
-- Registrar medidor (número de serie, marca, modelo).
-- Asociar medidor al lote con fecha de inicio de vigencia.
-- Permitir retirar o reemplazar medidor manteniendo historial.
+**Alcance funcional**
 
-### 4. Toma de lecturas
-- Pantalla mensual de carga masiva o unitaria de lecturas por lote/medidor.
-- Al guardar, el sistema trae la lectura anterior del mismo medidor/lote y calcula el consumo.
-- Validaciones: lectura actual mayor o igual a la anterior; alerta si el consumo supera umbrales configurados.
+- Campos: `codigo` único, `barrioId`, `manzana`, `lote`, `domicilioId`, `estado`, `observaciones`.
+- Validación de código único.
+- Baja lógica vía `estado = INACTIVO` (no borrado físico).
 
-### 5. Facturación mensual
-- Generar comprobantes de agua para un período (año/mes).
-- Calcular importe según tarifa configurada y consumo registrado.
-- Crear comprobante en la cuenta tributaria del titular del servicio.
-- Marcar lecturas como facturadas.
+**Criterios de aceptación**
 
-### 6. Cobro
-- Reutilizar el flujo de caja/pagos existente.
-- El comprobante generado queda como deuda pendiente y se paga mediante las sesiones de caja.
+- Se puede crear un lote, buscarlo y editarlo.
+- No se permiten dos lotes con el mismo `codigo`.
+
+**Dependencias:** Fase 0.
+
+---
+
+### Fase 2 — Medidores y vínculo con lotes
+
+**Objetivo:** Registrar medidores físicos y asociarlos a uno o más lotes con vigencia.
+
+**Entregables**
+
+- [ ] Server functions: ABM medidores; asociar / desasociar lote ↔ medidor.
+- [ ] UI: listado medidores; pantalla de asociación por lote.
+- [ ] Historial visible de `lotes_medidores` (fechas desde/hasta).
+
+**Alcance funcional**
+
+- Medidor: `numeroSerie` único obligatorio; `marca`, `modelo` opcionales.
+- Relación N:N: un lote puede tener varios medidores activos; un medidor puede servir a varios lotes.
+- Retiro de medidor: cerrar vigencia (`fechaHasta`) y actualizar `estado` del medidor.
+
+**Criterios de aceptación**
+
+- Se registra un medidor y se asocia a un lote con fecha de inicio.
+- Un mismo medidor puede vincularse a dos lotes con vigencias distintas.
+- Al retirar, la asociación vigente queda cerrada y el historial permanece.
+
+**Dependencias:** Fase 1.
+
+---
+
+### Fase 3 — Solicitud de servicio y titularidad
+
+**Objetivo:** Tramitar el alta del servicio de agua en un lote y vincular titular con cuenta tributaria.
+
+**Entregables**
+
+- [ ] Server functions: crear solicitud, aprobar, rechazar, cancelar.
+- [ ] UI: formulario de solicitud; bandeja de solicitudes pendientes.
+- [ ] Al aprobar solicitud `NUEVA` o `RECONEXION`:
+  - Crear cuenta tributaria tributo Agua (`identificadorPadron` = código del lote).
+  - Crear registro vigente en `lotes_titulares`.
+
+**Alcance funcional**
+
+- `personaSolicitanteId`: quien inicia el trámite (cualquier persona).
+- `personaTitularId`: titular de la cuenta tributaria.
+- Tipos: `NUEVA`, `RECONEXION`, `BAJA` (`CAMBIO_TITULAR` → Fase 7).
+- Estados: `PENDIENTE`, `APROBADA`, `RECHAZADA`, `CANCELADA`.
+
+**Criterios de aceptación**
+
+- Una persona distinta al titular puede solicitar el servicio.
+- Al aprobar, el lote queda con titular vigente y cuenta tributaria activa.
+- No se aprueba una segunda solicitud `NUEVA` para el mismo lote si ya hay servicio activo.
+
+**Dependencias:** Fase 1. Requiere tributo Agua (Fase 0).
+
+---
+
+### Fase 4 — Tarifas de agua
+
+**Objetivo:** Configurar precios: cargo fijo + variable fijo o escalonado.
+
+**Entregables**
+
+- [ ] Server functions: ABM tarifas y escalas.
+- [ ] UI: formulario tarifa con tramos escalonados.
+- [ ] Función pura de cálculo: dado consumo + tarifa vigente en fecha → importe cargo fijo + importe variable.
+
+**Alcance funcional**
+
+- `cargoFijoMensual` (puede ser 0).
+- Variable `FIJA`: `precioUnitario` por m³ o litro.
+- Variable `ESCALONADA`: tramos en `escalas_tarifa_agua`.
+- Vigencia por fechas (`vigenciaDesde`, `vigenciaHasta`).
+- Una sola tarifa activa por rango de fechas (validar solapamientos).
+
+**Criterios de aceptación**
+
+- Se crea tarifa fija y tarifa escalonada de ejemplo.
+- El cálculo devuelve importes correctos para consumos dentro y entre tramos.
+- Tests unitarios del cálculo de tarifa.
+
+**Dependencias:** Fase 0.
+
+---
+
+### Fase 5 — Lecturas y mediciones
+
+**Objetivo:** Registrar consumo mensual por medidor/lote, con lectura real o estimada manual.
+
+**Entregables**
+
+- [ ] Server functions: alta/edición de medición; consulta por período y lote.
+- [ ] UI: carga unitaria y carga masiva por período (grilla editable).
+- [ ] Al guardar, completar `lecturaAnterior` desde la última medición del mismo `loteMedidorId` y persistirla en la fila.
+
+**Alcance funcional**
+
+- Por `loteMedidorId` + `periodoAnio` + `periodoCuota` (único).
+- Con lectura real: guardar `lecturaActual` y `lecturaAnterior` (calculada al insertar); `consumoCalculado = lecturaActual − lecturaAnterior`.
+- Sin lectura: `esEstimado = true`, operador ingresa `consumoFacturado` manual.
+- Validación: lectura actual ≥ anterior cuando no es estimado.
+- Alertas opcionales si consumo supera umbral (configurable en fase posterior).
+
+**Criterios de aceptación**
+
+- Carga masiva de un mes para N medidores activos.
+- Mes sin lectura se factura con consumo estimado manual.
+- No se duplica medición para mismo medidor/período.
+
+**Dependencias:** Fase 2 (medidores asociados), Fase 3 (lotes con servicio activo).
+
+---
+
+### Fase 6 — Facturación masiva
+
+**Objetivo:** Emitir comprobantes del tributo Agua para un período completo.
+
+**Entregables**
+
+- [ ] Server function: facturación masiva por `periodoAnio` + `periodoCuota`.
+- [ ] UI: pantalla de ejecución con resumen previo (cantidad, importes totales) y resultado.
+- [ ] Integración con flujo existente de comprobantes y cuenta corriente.
+
+**Alcance funcional**
+
+- Procesar lotes con titular vigente y mediciones no facturadas del período.
+- Agrupar por cuenta tributaria (un comprobante por titular/lote).
+- Detalle: línea cargo fijo + línea consumo (según tarifa vigente).
+- Marcar mediciones `facturado = true` y guardar `comprobanteId`.
+- Idempotencia: no re-facturar período ya facturado para el mismo medidor.
+
+**Criterios de aceptación**
+
+- Facturación masiva de un mes genera comprobantes pendientes visibles en módulo comprobantes.
+- Las mediciones quedan vinculadas al comprobante emitido.
+- Segunda ejecución del mismo período no duplica comprobantes.
+
+**Dependencias:** Fase 3, Fase 4, Fase 5.
+
+---
+
+### Fase 7 — Cambio de titular
+
+**Objetivo:** Transferir titularidad del servicio manteniendo la deuda.
+
+**Entregables**
+
+- [ ] Flujo de solicitud tipo `CAMBIO_TITULAR`.
+- [ ] Al aprobar:
+  - Actualizar `personaId` en cuenta tributaria existente (misma cuenta, hereda deuda).
+  - Cerrar registro vigente en `lotes_titulares` y abrir uno nuevo.
+
+**Alcance funcional**
+
+- Solicitante puede ser cualquier persona; nuevo titular distinto al anterior.
+- Comprobantes pendientes siguen asociados a la misma cuenta tributaria.
+- Historial de titulares consultable por lote.
+
+**Criterios de aceptación**
+
+- Tras cambio de titular, comprobantes pendientes aparecen a nombre del nuevo titular.
+- Quedan dos registros en `lotes_titulares` con fechas de vigencia contiguas.
+
+**Dependencias:** Fase 3, Fase 6 (idealmente probado con deuda pendiente).
+
+---
+
+### Fase 8 — Cobro (sin desarrollo nuevo)
+
+**Objetivo:** Verificar que los comprobantes de agua se cobran con el flujo existente.
+
+**Entregables**
+
+- [ ] Documentar en UI o manual operativo que el cobro es el mismo que otros tributos.
+- [ ] Prueba end-to-end: factura agua → pago en caja → comprobante `PAGADO`.
+
+**Criterios de aceptación**
+
+- Un comprobante de agua pendiente se paga desde caja sin cambios de código en módulo cajas.
+
+**Dependencias:** Fase 6.
+
+---
+
+## Resumen de dependencias
+
+```
+Fase 0 (datos + seed)
+  ├── Fase 1 (lotes)
+  │     ├── Fase 2 (medidores)
+  │     │     └── Fase 5 (lecturas)
+  │     └── Fase 3 (solicitudes / titular)
+  │           ├── Fase 5
+  │           ├── Fase 6 (facturación masiva) ← también Fase 4 (tarifas)
+  │           └── Fase 7 (cambio titular)
+  └── Fase 4 (tarifas)
+
+Fase 8 (cobro) ← Fase 6
+```
+
+## Modelo de datos (referencia)
+
+| Tabla | Fase |
+|-------|------|
+| `lotes` | 1 |
+| `medidores`, `lotes_medidores` | 2 |
+| `solicitudes_servicio_agua`, `lotes_titulares` | 3, 7 |
+| `tarifas_agua`, `escalas_tarifa_agua` | 4 |
+| `mediciones_agua` | 5, 6 |
+
+## Notas de diseño
+
+### Lectura anterior y consumo
+
+Se persiste `lecturaAnterior` en `mediciones_agua` como snapshot de la base usada al cargar/facturar (huecos entre períodos, cambio de medidor, correcciones retroactivas). Al guardar:
+
+1. Buscar última medición del mismo `loteMedidorId` (período anterior).
+2. Asignar y guardar `lecturaAnterior` (= `lecturaActual` de esa fila, o 0 / lectura inicial si es medidor nuevo).
+3. Calcular y guardar `consumoCalculado = lecturaActual − lecturaAnterior`, o usar `consumoFacturado` manual si `esEstimado`.
+
+### Identificador de padrón
+
+`cuentas_tributarias.identificadorPadron` = `lotes.codigo` para el tributo Agua.
+
+## Referencias de código
+
+- Esquema: `src/db/agua.ts`, `src/db/facturacion-cuenta-corriente-cajas.ts`
+- Patrón server: `src/lib/comprobantes.functions.ts`, `src/lib/tributos.functions.ts`
+- Patrón UI: `src/routes/app/comprobantes/nuevo.tsx`
+- Navegación: `src/routes/app.tsx`
