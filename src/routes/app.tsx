@@ -32,6 +32,7 @@ const navItems = [
   { to: "/app/personas", label: "Personas", adminOnly: false },
   { to: "/app/tributos", label: "Tributos", adminOnly: false },
   { to: "/app/lotes", label: "Lotes", adminOnly: false },
+  { to: "/app/agua/medidores", label: "Agua", adminOnly: false },
   { to: "/app/comprobantes/nuevo", label: "Generar comprobante", adminOnly: false },
   { to: "/app/usuarios", label: "Usuarios", adminOnly: true },
 ];

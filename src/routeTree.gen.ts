@@ -18,6 +18,7 @@ import { Route as AppTributosRouteRouteImport } from './routes/app/tributos/rout
 import { Route as AppPersonasRouteRouteImport } from './routes/app/personas/route'
 import { Route as AppLotesRouteRouteImport } from './routes/app/lotes/route'
 import { Route as AppComprobantesRouteRouteImport } from './routes/app/comprobantes/route'
+import { Route as AppAguaRouteRouteImport } from './routes/app/agua/route'
 import { Route as AppUsuariosIndexRouteImport } from './routes/app/usuarios/index'
 import { Route as AppTributosIndexRouteImport } from './routes/app/tributos/index'
 import { Route as AppPersonasIndexRouteImport } from './routes/app/personas/index'
@@ -33,6 +34,9 @@ import { Route as AppLotesNuevoRouteImport } from './routes/app/lotes/nuevo'
 import { Route as AppLotesLoteIdRouteImport } from './routes/app/lotes/$loteId'
 import { Route as AppComprobantesNuevoRouteImport } from './routes/app/comprobantes/nuevo'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as AppAguaMedidoresIndexRouteImport } from './routes/app/agua/medidores/index'
+import { Route as AppAguaMedidoresNuevoRouteImport } from './routes/app/agua/medidores/nuevo'
+import { Route as AppAguaMedidoresMedidorIdRouteImport } from './routes/app/agua/medidores/$medidorId'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
@@ -77,6 +81,11 @@ const AppLotesRouteRoute = AppLotesRouteRouteImport.update({
 const AppComprobantesRouteRoute = AppComprobantesRouteRouteImport.update({
   id: '/comprobantes',
   path: '/comprobantes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAguaRouteRoute = AppAguaRouteRouteImport.update({
+  id: '/agua',
+  path: '/agua',
   getParentRoute: () => AppRoute,
 } as any)
 const AppUsuariosIndexRoute = AppUsuariosIndexRouteImport.update({
@@ -154,11 +163,28 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppAguaMedidoresIndexRoute = AppAguaMedidoresIndexRouteImport.update({
+  id: '/medidores/',
+  path: '/medidores/',
+  getParentRoute: () => AppAguaRouteRoute,
+} as any)
+const AppAguaMedidoresNuevoRoute = AppAguaMedidoresNuevoRouteImport.update({
+  id: '/medidores/nuevo',
+  path: '/medidores/nuevo',
+  getParentRoute: () => AppAguaRouteRoute,
+} as any)
+const AppAguaMedidoresMedidorIdRoute =
+  AppAguaMedidoresMedidorIdRouteImport.update({
+    id: '/medidores/$medidorId',
+    path: '/medidores/$medidorId',
+    getParentRoute: () => AppAguaRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/app/agua': typeof AppAguaRouteRouteWithChildren
   '/app/comprobantes': typeof AppComprobantesRouteRouteWithChildren
   '/app/lotes': typeof AppLotesRouteRouteWithChildren
   '/app/personas': typeof AppPersonasRouteRouteWithChildren
@@ -180,10 +206,14 @@ export interface FileRoutesByFullPath {
   '/app/personas/': typeof AppPersonasIndexRoute
   '/app/tributos/': typeof AppTributosIndexRoute
   '/app/usuarios/': typeof AppUsuariosIndexRoute
+  '/app/agua/medidores/$medidorId': typeof AppAguaMedidoresMedidorIdRoute
+  '/app/agua/medidores/nuevo': typeof AppAguaMedidoresNuevoRoute
+  '/app/agua/medidores/': typeof AppAguaMedidoresIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
+  '/app/agua': typeof AppAguaRouteRouteWithChildren
   '/app': typeof AppIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/app/comprobantes/nuevo': typeof AppComprobantesNuevoRoute
@@ -200,12 +230,16 @@ export interface FileRoutesByTo {
   '/app/personas': typeof AppPersonasIndexRoute
   '/app/tributos': typeof AppTributosIndexRoute
   '/app/usuarios': typeof AppUsuariosIndexRoute
+  '/app/agua/medidores/$medidorId': typeof AppAguaMedidoresMedidorIdRoute
+  '/app/agua/medidores/nuevo': typeof AppAguaMedidoresNuevoRoute
+  '/app/agua/medidores': typeof AppAguaMedidoresIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/app/agua': typeof AppAguaRouteRouteWithChildren
   '/app/comprobantes': typeof AppComprobantesRouteRouteWithChildren
   '/app/lotes': typeof AppLotesRouteRouteWithChildren
   '/app/personas': typeof AppPersonasRouteRouteWithChildren
@@ -227,6 +261,9 @@ export interface FileRoutesById {
   '/app/personas/': typeof AppPersonasIndexRoute
   '/app/tributos/': typeof AppTributosIndexRoute
   '/app/usuarios/': typeof AppUsuariosIndexRoute
+  '/app/agua/medidores/$medidorId': typeof AppAguaMedidoresMedidorIdRoute
+  '/app/agua/medidores/nuevo': typeof AppAguaMedidoresNuevoRoute
+  '/app/agua/medidores/': typeof AppAguaMedidoresIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -234,6 +271,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/login'
+    | '/app/agua'
     | '/app/comprobantes'
     | '/app/lotes'
     | '/app/personas'
@@ -255,10 +293,14 @@ export interface FileRouteTypes {
     | '/app/personas/'
     | '/app/tributos/'
     | '/app/usuarios/'
+    | '/app/agua/medidores/$medidorId'
+    | '/app/agua/medidores/nuevo'
+    | '/app/agua/medidores/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
+    | '/app/agua'
     | '/app'
     | '/api/auth/$'
     | '/app/comprobantes/nuevo'
@@ -275,11 +317,15 @@ export interface FileRouteTypes {
     | '/app/personas'
     | '/app/tributos'
     | '/app/usuarios'
+    | '/app/agua/medidores/$medidorId'
+    | '/app/agua/medidores/nuevo'
+    | '/app/agua/medidores'
   id:
     | '__root__'
     | '/'
     | '/app'
     | '/login'
+    | '/app/agua'
     | '/app/comprobantes'
     | '/app/lotes'
     | '/app/personas'
@@ -301,6 +347,9 @@ export interface FileRouteTypes {
     | '/app/personas/'
     | '/app/tributos/'
     | '/app/usuarios/'
+    | '/app/agua/medidores/$medidorId'
+    | '/app/agua/medidores/nuevo'
+    | '/app/agua/medidores/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -373,6 +422,13 @@ declare module '@tanstack/solid-router' {
       path: '/comprobantes'
       fullPath: '/app/comprobantes'
       preLoaderRoute: typeof AppComprobantesRouteRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/agua': {
+      id: '/app/agua'
+      path: '/agua'
+      fullPath: '/app/agua'
+      preLoaderRoute: typeof AppAguaRouteRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/usuarios/': {
@@ -480,8 +536,45 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/agua/medidores/': {
+      id: '/app/agua/medidores/'
+      path: '/medidores'
+      fullPath: '/app/agua/medidores/'
+      preLoaderRoute: typeof AppAguaMedidoresIndexRouteImport
+      parentRoute: typeof AppAguaRouteRoute
+    }
+    '/app/agua/medidores/nuevo': {
+      id: '/app/agua/medidores/nuevo'
+      path: '/medidores/nuevo'
+      fullPath: '/app/agua/medidores/nuevo'
+      preLoaderRoute: typeof AppAguaMedidoresNuevoRouteImport
+      parentRoute: typeof AppAguaRouteRoute
+    }
+    '/app/agua/medidores/$medidorId': {
+      id: '/app/agua/medidores/$medidorId'
+      path: '/medidores/$medidorId'
+      fullPath: '/app/agua/medidores/$medidorId'
+      preLoaderRoute: typeof AppAguaMedidoresMedidorIdRouteImport
+      parentRoute: typeof AppAguaRouteRoute
+    }
   }
 }
+
+interface AppAguaRouteRouteChildren {
+  AppAguaMedidoresMedidorIdRoute: typeof AppAguaMedidoresMedidorIdRoute
+  AppAguaMedidoresNuevoRoute: typeof AppAguaMedidoresNuevoRoute
+  AppAguaMedidoresIndexRoute: typeof AppAguaMedidoresIndexRoute
+}
+
+const AppAguaRouteRouteChildren: AppAguaRouteRouteChildren = {
+  AppAguaMedidoresMedidorIdRoute: AppAguaMedidoresMedidorIdRoute,
+  AppAguaMedidoresNuevoRoute: AppAguaMedidoresNuevoRoute,
+  AppAguaMedidoresIndexRoute: AppAguaMedidoresIndexRoute,
+}
+
+const AppAguaRouteRouteWithChildren = AppAguaRouteRoute._addFileChildren(
+  AppAguaRouteRouteChildren,
+)
 
 interface AppComprobantesRouteRouteChildren {
   AppComprobantesNuevoRoute: typeof AppComprobantesNuevoRoute
@@ -558,6 +651,7 @@ const AppUsuariosRouteRouteWithChildren =
   AppUsuariosRouteRoute._addFileChildren(AppUsuariosRouteRouteChildren)
 
 interface AppRouteChildren {
+  AppAguaRouteRoute: typeof AppAguaRouteRouteWithChildren
   AppComprobantesRouteRoute: typeof AppComprobantesRouteRouteWithChildren
   AppLotesRouteRoute: typeof AppLotesRouteRouteWithChildren
   AppPersonasRouteRoute: typeof AppPersonasRouteRouteWithChildren
@@ -567,6 +661,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAguaRouteRoute: AppAguaRouteRouteWithChildren,
   AppComprobantesRouteRoute: AppComprobantesRouteRouteWithChildren,
   AppLotesRouteRoute: AppLotesRouteRouteWithChildren,
   AppPersonasRouteRoute: AppPersonasRouteRouteWithChildren,

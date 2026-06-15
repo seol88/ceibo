@@ -36,6 +36,13 @@
       "when": 1781556959130,
       "tag": "0004_dear_daredevil",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1781559712061,
+      "tag": "0005_fair_switch",
+      "breakpoints": true
     }
   ]
 }

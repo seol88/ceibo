@@ -24,7 +24,9 @@ Referencia de esquema: `src/db/agua.ts`.
 | Medidores              | N:N lote ↔ medidor con historial de vigencia                          |
 | Solicitante            | Cualquier persona; solicitante ≠ titular                              |
 | Facturación            | Masiva por período                                                    |
-| Medidor                | Número de serie único; marca y modelo opcionales                      |
+| Medidor — alta         | `numeroSerie` único; `marca` y `modelo` opcionales; estado inicial `EN_STOCK` |
+| Medidor — fechas       | `fechaInstalacion` / `fechaRetiro` no se cargan en el alta; se asignan al vincular o retirar en un lote |
+| Medidor — estados      | `EN_STOCK`, `INSTALADO`, `RETIRADO`, `EN_REPARACION`                 |
 
 ## Plan por fases
 
@@ -85,23 +87,29 @@ Cada fase es entregable por sí sola. Las fases posteriores dependen de las ante
 
 **Entregables**
 
-- [ ] Server functions: ABM medidores; asociar / desasociar lote ↔ medidor.
-- [ ] UI: listado medidores; pantalla de asociación por lote.
-- [ ] Historial visible de `lotes_medidores` (fechas desde/hasta).
-- [ ] Rutas bajo `/app/agua/medidores` y entrada "Agua" en el menú principal (`src/routes/app.tsx`).
+- [x] Server functions: ABM medidores; asociar / desasociar lote ↔ medidor.
+- [x] UI: listado medidores; pantalla de asociación por lote.
+- [x] Historial visible de `lotes_medidores` (fechas desde/hasta).
+- [x] Rutas bajo `/app/agua/medidores` y entrada "Agua" en el menú principal (`src/routes/app.tsx`).
+- [x] Migración de ajustes de medidor — `drizzle/0005_fair_switch.sql` (`EN_STOCK`, sin `diametro`).
 
 **Alcance funcional**
 
-- Medidor: `numeroSerie` único obligatorio; `marca`, `modelo` opcionales.
-- Relación N:N: un lote puede tener varios medidores activos; un medidor puede servir a varios lotes.
-- Retiro de medidor: cerrar vigencia (`fechaHasta`) y actualizar `estado` del medidor.
-- **Rutas:** medidores en `/app/agua/medidores` (módulo agua). Los lotes siguen en `/app/lotes` (Fase 1).
+- **Alta de medidor:** solo `numeroSerie` (obligatorio), `marca`, `modelo` y `observaciones`. Estado inicial `EN_STOCK` (no editable en el formulario de alta).
+- **Edición:** datos del medidor + estado manual (`EN_STOCK`, `INSTALADO`, `RETIRADO`, `EN_REPARACION`). Las fechas `fechaInstalacion` y `fechaRetiro` son solo lectura cuando existen (no se editan a mano).
+- **Relación N:N** (`lotes_medidores`): un lote puede tener varios medidores vigentes; un medidor puede servir a varios lotes con vigencias distintas. Historial con `fechaDesde` / `fechaHasta` (vigente = `fechaHasta` nula).
+- **Asociar medidor ↔ lote:** fecha de instalación obligatoria (= `fechaDesde` del vínculo). Actualiza medidor: `estado = INSTALADO`, `fechaInstalacion = fecha de instalación`, `fechaRetiro = null`.
+- **Cerrar vínculo** (sin retiro físico): cierra vigencia (`fechaHasta`). Si el medidor no queda en ningún lote vigente → `estado = EN_STOCK`.
+- **Retirar medidor** de un lote: cierra vigencia + `estado = RETIRADO` + `fechaRetiro = fecha de cierre`.
+- **Rutas:** medidores en `/app/agua/medidores` (módulo agua). Los lotes siguen en `/app/lotes` (Fase 1). Asociación disponible en ficha del medidor y en detalle del lote.
+- **Migración:** `drizzle/0005_fair_switch.sql` — estado default `EN_STOCK`, check ampliado, eliminación de columna `diametro` (no usada).
 
 **Criterios de aceptación**
 
-- Se registra un medidor y se asocia a un lote con fecha de inicio.
+- Se registra un medidor en stock (sin fechas) y se asocia a un lote indicando fecha de instalación.
 - Un mismo medidor puede vincularse a dos lotes con vigencias distintas.
-- Al retirar, la asociación vigente queda cerrada y el historial permanece.
+- Al cerrar o retirar, la asociación vigente queda cerrada y el historial permanece.
+- Al retirar, el medidor queda `RETIRADO` con `fechaRetiro`; al cerrar el último vínculo vigente, vuelve a `EN_STOCK`.
 
 **Dependencias:** Fase 1.
 
@@ -303,9 +311,30 @@ Se persiste `lecturaAnterior` en `mediciones_agua` como snapshot de la base usad
 
 `cuentas_tributarias.identificadorPadron` = `lotes.codigo` para el tributo Agua.
 
+### Ciclo de vida del medidor
+
+Estados y transiciones acordadas en Fase 2:
+
+| Estado           | Significado                                      |
+| ---------------- | ------------------------------------------------ |
+| `EN_STOCK`       | Medidor registrado, sin instalación vigente      |
+| `INSTALADO`      | Al menos un vínculo vigente con un lote          |
+| `EN_REPARACION`  | Fuera de servicio temporal; se asigna manualmente en edición |
+| `RETIRADO`       | Medidor dado de baja física en un lote           |
+
+**Alta:** formulario mínimo (serie, marca, modelo, observaciones) → `EN_STOCK`. No se solicitan fechas ni estado.
+
+**Instalación:** al asociar a un lote, el operador ingresa _fecha de instalación_ (persistida en `lotes_medidores.fechaDesde` y en `medidores.fechaInstalacion`).
+
+**Cierre de vínculo:** acción _Cerrar_ en UI — solo cierra `lotes_medidores.fechaHasta`. Si no quedan vínculos vigentes, el medidor vuelve a `EN_STOCK`.
+
+**Retiro:** acción _Retirar_ en UI — cierra el vínculo y marca `RETIRADO` + `fechaRetiro`.
+
+Las fechas del medidor reflejan la última operación de instalación/retiro; el historial detallado por lote vive en `lotes_medidores`.
+
 ## Referencias de código
 
 - Esquema: `src/db/agua.ts`, `src/db/facturacion-cuenta-corriente-cajas.ts`
-- Patrón server: `src/lib/comprobantes.functions.ts`, `src/lib/tributos.functions.ts`
-- Patrón UI: `src/routes/app/comprobantes/nuevo.tsx`
+- Patrón server: `src/lib/comprobantes.functions.ts`, `src/lib/tributos.functions.ts`, `src/lib/lotes.functions.ts`, `src/lib/medidores.functions.ts`
+- Patrón UI: `src/routes/app/comprobantes/nuevo.tsx`, `src/routes/app/agua/medidores/`
 - Navegación: `src/routes/app.tsx`

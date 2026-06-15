@@ -3,6 +3,7 @@ import { createQuery } from "@tanstack/solid-query";
 import { createEffect, createSignal, on, Show } from "solid-js";
 
 import LoteFormSection from "@cmp/lotes/LoteFormSection";
+import LoteMedidoresSection from "@cmp/lotes/LoteMedidoresSection";
 import Alert from "@cmp/ui/Alert";
 import Button from "@cmp/ui/Button";
 import { formatDomicilioLabel } from "@lib/domicilios.display";
@@ -106,7 +107,7 @@ function EditarLotePage() {
   };
 
   return (
-    <div class="mx-auto max-w-2xl">
+    <div class="mx-auto flex max-w-3xl flex-col gap-6">
       <Show
         when={!loteQuery.isLoading && !loteQuery.isError && catalogosQuery.data}
         fallback={
@@ -144,6 +145,8 @@ function EditarLotePage() {
             </form>
           </div>
         </div>
+
+        <LoteMedidoresSection loteId={loteId()} />
       </Show>
     </div>
   );

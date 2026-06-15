@@ -60,15 +60,17 @@ export const medidores = pgTable(
     numeroSerie: varchar("numero_serie", { length: 50 }).notNull().unique(),
     marca: varchar("marca", { length: 100 }),
     modelo: varchar("modelo", { length: 100 }),
-    diametro: varchar("diametro", { length: 20 }),
     fechaInstalacion: date("fecha_instalacion"),
     fechaRetiro: date("fecha_retiro"),
-    estado: varchar("estado", { length: 20 }).default("INSTALADO").notNull(),
+    estado: varchar("estado", { length: 20 }).default("EN_STOCK").notNull(),
     observaciones: text("observaciones"),
     creadoEn: timestamp("creado_en").defaultNow().notNull(),
   },
   (table) => [
-    check("chk_estado_medidor", sql`${table.estado} IN ('INSTALADO', 'RETIRADO', 'EN_REPARACION')`),
+    check(
+      "chk_estado_medidor",
+      sql`${table.estado} IN ('EN_STOCK', 'INSTALADO', 'RETIRADO', 'EN_REPARACION')`,
+    ),
   ],
 );
 
@@ -343,7 +345,7 @@ export const medicionesAguaRelations = relations(medicionesAgua, ({ one }) => ({
 // ============================================================================
 
 export type EstadoLote = "ACTIVO" | "INACTIVO";
-export type EstadoMedidor = "INSTALADO" | "RETIRADO" | "EN_REPARACION";
+export type EstadoMedidor = "EN_STOCK" | "INSTALADO" | "RETIRADO" | "EN_REPARACION";
 export type TipoSolicitudAgua = "NUEVA" | "RECONEXION" | "CAMBIO_TITULAR" | "BAJA";
 export type EstadoSolicitudAgua = "PENDIENTE" | "APROBADA" | "RECHAZADA" | "CANCELADA";
 export type UnidadMedidaAgua = "M3" | "LITRO";
